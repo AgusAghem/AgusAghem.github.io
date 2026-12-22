@@ -1,0 +1,16 @@
+{
+  "git-safety-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ../scripts/agent-guards/guard-git-ops.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
