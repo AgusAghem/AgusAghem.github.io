@@ -135,10 +135,8 @@ export function Sidebar({ activeSection }: SidebarProps) {
                 className="h-5 w-5"
                 aria-hidden="true"
               >
-                <path d="M22 17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.5C2 7 4 5 6.5 5H17.5C20 5 22 7 22 9.5V17Z" />
-                <polyline points="15 9 18 9 18 11" />
-                <path d="M6.5 5C9 5 11 7 11 9.5V17a2 2 0 0 1-2 2" />
-                <line x1="6" y1="10" x2="7" y2="10" />
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
               </svg>
             </a>
           </li>
