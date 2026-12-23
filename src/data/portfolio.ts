@@ -37,6 +37,7 @@ export interface EducationItem {
   institution: string;
   period: string;
   details: string;
+  url: string;
 }
 
 export interface SkillGroup {
@@ -258,12 +259,14 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
         institution: 'Universidad Blas Pascal',
         period: 'EXPECTED 2027',
         details: 'Software architecture, system design, OOP, databases, and systems integration.',
+        url: 'https://www.ubp.edu.ar/carreras/informatica/',
       },
       {
         degree: 'Industrial Engineering (Foundational)',
         institution: 'FCEFyN — National University of Córdoba',
         period: '2020 — 2022',
         details: 'Logic, calculus, linear algebra, physics, and analytical problem-solving.',
+        url: 'https://fcefyn.unc.edu.ar/facultad/secretarias/academica/escuelas/ingenieria-industrial/carrera-ingenieria-industrial/',
       },
     ],
     skills: [
@@ -461,12 +464,14 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
         institution: 'Universidad Blas Pascal',
         period: 'EGRESO PREVISTO 2027',
         details: 'Arquitectura de software, diseño de sistemas, POO, bases de datos e integración.',
+        url: 'https://www.ubp.edu.ar/carreras/informatica/',
       },
       {
         degree: 'Ingeniería Industrial (Ciclo Básico)',
         institution: 'FCEFyN — Universidad Nacional de Córdoba',
         period: '2020 — 2022',
         details: 'Lógica, cálculo, álgebra lineal, física y pensamiento analítico.',
+        url: 'https://fcefyn.unc.edu.ar/facultad/secretarias/academica/escuelas/ingenieria-industrial/carrera-ingenieria-industrial/',
       },
     ],
     skills: [

@@ -63,23 +63,29 @@ export function ExperienceSection() {
 
         <div className="space-y-4">
           {education.map((edu) => (
-            <div
+            <a
               key={edu.degree}
-              className="grid gap-2 rounded-xl border border-transparent p-4 transition hover:border-slate-200 hover:bg-white/80 sm:grid-cols-8 sm:gap-6 dark:hover:border-zinc-800/80 dark:hover:bg-zinc-900/50"
+              href={edu.url}
+              target="_blank"
+              rel="noreferrer"
+              className="group grid gap-2 rounded-xl border border-transparent p-4 transition hover:border-slate-200 hover:bg-white/80 hover:shadow-sm sm:grid-cols-8 sm:gap-6 dark:hover:border-zinc-800/80 dark:hover:bg-zinc-900/50"
             >
               <div className="font-mono text-xs font-medium uppercase tracking-wide text-slate-500 sm:col-span-2 sm:pt-0.5 dark:text-zinc-400">
                 {edu.period}
               </div>
 
               <div className="sm:col-span-6">
-                <h4 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
-                  {edu.degree} · <span className="text-sky-700 dark:text-sky-400">{edu.institution}</span>
+                <h4 className="text-sm font-semibold text-slate-900 transition group-hover:text-sky-700 dark:text-zinc-100 dark:group-hover:text-sky-400">
+                  {edu.degree} · <span>{edu.institution}</span>{' '}
+                  <span className="inline-block transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    ↗
+                  </span>
                 </h4>
                 <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-zinc-400">
                   {edu.details}
                 </p>
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </div>

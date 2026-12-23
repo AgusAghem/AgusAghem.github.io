@@ -69,9 +69,6 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                     ))}
                   </div>
 
-                  <p className="mt-3 font-mono text-[11px] font-medium text-slate-500 group-hover:text-sky-700 dark:text-zinc-500 dark:group-hover:text-sky-400">
-                    {sections.openCaseStudy} ↗
-                  </p>
                 </div>
               </button>
             </li>
