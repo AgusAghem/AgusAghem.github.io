@@ -76,15 +76,25 @@ export function Sidebar({ activeSection }: SidebarProps) {
 
       {/* Bottom Socials & Controls */}
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4 lg:mt-0">
-        <ul className="flex items-center gap-5 font-mono text-xs font-medium text-slate-600 dark:text-zinc-400">
+        <ul id="sidebar-socials" aria-label="Social links" className="flex items-center gap-5 text-slate-600 dark:text-zinc-400">
           <li>
             <a
               href="https://github.com/AgusAghem"
               target="_blank"
               rel="noreferrer"
-              className="transition hover:text-sky-700 dark:hover:text-sky-400"
+              aria-label="GitHub"
+              title="GitHub"
+              className="block transition hover:text-sky-700 dark:hover:text-sky-400"
             >
-              GitHub
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="h-5 w-5"
+                aria-hidden="true"
+              >
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z" />
+              </svg>
             </a>
           </li>
           <li>
@@ -92,17 +102,44 @@ export function Sidebar({ activeSection }: SidebarProps) {
               href="https://www.linkedin.com/in/agustin-aghem"
               target="_blank"
               rel="noreferrer"
-              className="transition hover:text-sky-700 dark:hover:text-sky-400"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+              className="block transition hover:text-sky-700 dark:hover:text-sky-400"
             >
-              LinkedIn
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="h-5 w-5"
+                aria-hidden="true"
+              >
+                <path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75ZM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19a.66.66 0 0 0 0 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66Z" />
+              </svg>
             </a>
           </li>
           <li>
             <a
               href="mailto:agusaghem@gmail.com"
-              className="transition hover:text-sky-700 dark:hover:text-sky-400"
+              aria-label="Email"
+              title="agusaghem@gmail.com"
+              className="block transition hover:text-sky-700 dark:hover:text-sky-400"
             >
-              Email
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-5 w-5"
+                aria-hidden="true"
+              >
+                <path d="M22 17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.5C2 7 4 5 6.5 5H17.5C20 5 22 7 22 9.5V17Z" />
+                <polyline points="15 9 18 9 18 11" />
+                <path d="M6.5 5C9 5 11 7 11 9.5V17a2 2 0 0 1-2 2" />
+                <line x1="6" y1="10" x2="7" y2="10" />
+              </svg>
             </a>
           </li>
         </ul>
