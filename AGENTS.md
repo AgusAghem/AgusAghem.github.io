@@ -14,7 +14,7 @@
 - **Branching:** Default to `main` with small, atomic commits. Use a short-lived `feat/<topic>` branch only for multi-step refactors or experiments.
 - **Commits:** Use Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `style:`, `refactor:`). Prepare local commits; leave pushing to the owner (enforced deterministically by `.agents/hooks.json`).
 - **State:** Update `docs/STATE.md` whenever an architectural decision or milestone changes.
-- **Verification:** *(To be filled in Phase 2 once the app stack and build scripts are initialized.)*
+- **Verification:** Run `npm run typecheck` and `npm run build` after code changes; never report a build as passing without running both.
 
 ## 4. Repo Map & Harness Layout
 - `AGENTS.md` — Canonical always-on rules (keep lean; move repeatable procedures into skills).

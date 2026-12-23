@@ -14,6 +14,6 @@ Personal software engineering portfolio hosted on GitHub Pages (`https://agusagh
 
 ## Status
 - [x] Phase 1: Repository & lean agent harness setup
-- [ ] Phase 2: App environment & deployment pipeline
+- [x] Phase 2: App environment & GitHub Pages deployment pipeline
 - [ ] Phase 3: Core sections & project case studies
 - [ ] Phase 4: Polish, accessibility check, and launch
