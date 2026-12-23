@@ -46,7 +46,10 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 <div className="sm:col-span-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="text-base font-semibold leading-snug text-slate-900 transition group-hover:text-sky-700 dark:text-zinc-100 dark:group-hover:text-sky-400">
-                      {project.title} <span className="inline-block transition-transform group-hover:translate-x-0.5">→</span>
+                      {project.title}{' '}
+                      <span className="inline-block transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                        ↗
+                      </span>
                     </h3>
                   </div>
 
