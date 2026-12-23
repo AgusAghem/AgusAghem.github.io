@@ -45,10 +45,10 @@ function PortfolioShell() {
     <div className="relative min-h-screen">
       <Spotlight />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-6 py-12 md:px-12 md:py-16 lg:flex lg:justify-between lg:gap-12 lg:px-16 lg:py-0">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 py-12 md:px-10 md:py-16 lg:flex lg:justify-between lg:gap-12 lg:px-12 lg:py-0">
         <Sidebar activeSection={activeSection} />
 
-        <main className="space-y-24 pt-14 lg:w-[54%] lg:py-24">
+        <main className="space-y-24 pt-14 lg:w-[56%] lg:py-24">
           <section id="about" className="scroll-mt-24 space-y-4">
             <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-slate-900 lg:sr-only dark:text-zinc-100">
               {sections.aboutTitle}

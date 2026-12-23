@@ -97,15 +97,15 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
     },
     hero: {
       name: 'Agustín María Aghem',
-      headline: 'Backend & Full-Stack Engineer',
+      headline: 'Backend, System Design & Applied AI',
       tagline:
-        'I build clean .NET and TypeScript systems, relational data architectures, and reliable AI tool-calling workflows.',
+        'I design modular .NET and TypeScript systems, relational data architectures, and reliable AI tool-calling workflows.',
       location: 'Córdoba, Argentina · Computer Engineering (2027)',
     },
     about: [
-      'I am a final-year Computer Engineering student at Universidad Blas Pascal with hands-on experience across .NET, TypeScript, React, and PostgreSQL. I focus on backend architecture, clean domain boundaries, and database security.',
-      'Currently at Nexo Kinetics, I work on the Nexo IA tool-calling agent subsystem and Nexo CRM automations inside the ErgoLab platform—combining LLM orchestration with strict read-only SQL views, row-level security, and human-confirmed actions.',
-      'Outside industry work, I design modular full-stack systems like Football Manager System (.NET + React) and data-driven desktop tools like StockForecastingApp (Python + Polars + Prophet).',
+      'I am a final-year Computer Engineering student at Universidad Blas Pascal focused on system design, backend architecture, and relational data modeling across .NET, TypeScript, and PostgreSQL.',
+      'Currently at Nexo Kinetics, I work on the Nexo IA tool-calling agent subsystem and Nexo CRM automations inside the ErgoLab platform—designing LLM orchestration backed by read-only SQL views, row-level security, and human-confirmed actions.',
+      'Outside industry work, I build modular full-stack systems like Football Manager System (.NET + React) and data-driven desktop tools like StockForecastingApp (Python + Polars + Prophet).',
     ],
     sections: {
       aboutTitle: 'About',
@@ -257,7 +257,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
         degree: 'Computer Engineering',
         institution: 'Universidad Blas Pascal',
         period: 'EXPECTED 2027',
-        details: 'GPA 3.67 / 4.0 · Software architecture, OOP, databases, and systems integration.',
+        details: 'Software architecture, system design, OOP, databases, and systems integration.',
       },
       {
         degree: 'Industrial Engineering (Foundational)',
@@ -280,8 +280,8 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
         items: ['LLM Tool Calling', 'Agent Harnesses', 'Prompt Engineering', 'Polars', 'Meta Prophet', 'Scikit-learn'],
       },
       {
-        category: 'Engineering & Ops',
-        items: ['Clean Architecture', 'Modular Monoliths', 'Unit & Integration Tests', 'Docker', 'Git / GitHub Actions'],
+        category: 'Engineering & Cloud',
+        items: ['System Design', 'Modular Monoliths', 'Azure (Storage, VMs)', 'Docker', 'Unit & Integration Tests', 'Git / GitHub Actions'],
       },
     ],
     footer: {
@@ -300,15 +300,15 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
     },
     hero: {
       name: 'Agustín María Aghem',
-      headline: 'Desarrollador Backend & Full-Stack',
+      headline: 'Backend, System Design & IA Aplicada',
       tagline:
-        'Construyo sistemas en .NET y TypeScript, arquitecturas de datos relacionales y flujos confiables de IA con tool-calling.',
+        'Diseño sistemas modulares en .NET y TypeScript, arquitecturas de datos relacionales y flujos confiables de IA con tool-calling.',
       location: 'Córdoba, Argentina · Ingeniería Informática (2027)',
     },
     about: [
-      'Soy estudiante avanzado de Ingeniería Informática en la Universidad Blas Pascal con experiencia práctica en .NET, TypeScript, React y PostgreSQL. Me enfoco en arquitectura backend, límites claros de dominio y seguridad en bases de datos.',
-      'Actualmente en Nexo Kinetics trabajo en el subsistema de agentes Nexo IA y automatizaciones de Nexo CRM dentro de ErgoLab—combinando orquestación de LLMs con vistas SQL read-only, Row-Level Security y acciones confirmadas por el usuario.',
-      'Por fuera de la industria, diseño sistemas full-stack modulares como Football Manager System (.NET + React) y herramientas de escritorio orientadas a datos como StockForecastingApp (Python + Polars + Prophet).',
+      'Soy estudiante avanzado de Ingeniería Informática en la Universidad Blas Pascal enfocado en diseño de sistemas, arquitectura backend y modelado de datos relacionales en .NET, TypeScript y PostgreSQL.',
+      'Actualmente en Nexo Kinetics trabajo en el subsistema de agentes Nexo IA y automatizaciones de Nexo CRM dentro de ErgoLab—diseñando orquestación de LLMs respaldada por vistas SQL read-only, Row-Level Security y acciones confirmadas por el usuario.',
+      'Por fuera de la industria, construyo sistemas full-stack modulares como Football Manager System (.NET + React) y herramientas de escritorio orientadas a datos como StockForecastingApp (Python + Polars + Prophet).',
     ],
     sections: {
       aboutTitle: 'Sobre mí',
@@ -460,7 +460,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
         degree: 'Ingeniería Informática',
         institution: 'Universidad Blas Pascal',
         period: 'EGRESO PREVISTO 2027',
-        details: 'GPA 3.67 / 4.0 · Arquitectura de software, POO, bases de datos e integración de sistemas.',
+        details: 'Arquitectura de software, diseño de sistemas, POO, bases de datos e integración.',
       },
       {
         degree: 'Ingeniería Industrial (Ciclo Básico)',
@@ -483,8 +483,8 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
         items: ['LLM Tool Calling', 'Arneses de Agentes', 'Ingeniería de Prompts', 'Polars', 'Meta Prophet', 'Scikit-learn'],
       },
       {
-        category: 'Ingeniería & Ops',
-        items: ['Arquitectura Limpia', 'Monolitos Modulares', 'Tests Unitarios / Integración', 'Docker', 'Git / GitHub Actions'],
+        category: 'Ingeniería & Cloud',
+        items: ['Diseño de Sistemas', 'Monolitos Modulares', 'Azure (Storage, VMs)', 'Docker', 'Tests Unitarios / Integración', 'Git / GitHub Actions'],
       },
     ],
     footer: {

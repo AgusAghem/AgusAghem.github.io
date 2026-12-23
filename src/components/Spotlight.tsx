@@ -41,8 +41,8 @@ export function Spotlight() {
 
   const gradient =
     theme === 'dark'
-      ? 'radial-gradient(600px at var(--spot-x, 35%) var(--spot-y, 25%), rgba(56, 189, 248, 0.11), transparent 80%)'
-      : 'radial-gradient(600px at var(--spot-x, 35%) var(--spot-y, 25%), rgba(14, 165, 233, 0.08), transparent 80%)';
+      ? 'radial-gradient(600px at var(--spot-x, 35%) var(--spot-y, 25%), rgba(56, 189, 248, 0.12), transparent 80%)'
+      : 'radial-gradient(600px at var(--spot-x, 35%) var(--spot-y, 25%), rgba(14, 165, 233, 0.18), rgba(56, 189, 248, 0.06) 45%, transparent 80%)';
 
   return (
     <div

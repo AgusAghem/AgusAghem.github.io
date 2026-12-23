@@ -28,9 +28,9 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 onClick={() => onSelectProject(project)}
                 className="group relative grid w-full cursor-pointer gap-4 rounded-xl border border-transparent p-4 text-left transition hover:border-slate-200 hover:bg-white/80 hover:shadow-sm sm:grid-cols-8 sm:gap-6 dark:hover:border-zinc-800/80 dark:hover:bg-zinc-900/50"
               >
-                {/* Compact Media Thumbnail Slot (No years) */}
+                {/* Compact Media Thumbnail Slot (No years or repo badge) */}
                 <div className="sm:col-span-2">
-                  <div className="flex aspect-video w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-slate-100 font-mono text-[10px] uppercase tracking-wider text-slate-500 transition group-hover:border-sky-400/60 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-500">
+                  <div className="flex aspect-video w-full items-center justify-center overflow-hidden rounded-md border border-slate-200/80 bg-slate-100/70 transition group-hover:border-sky-400/60 dark:border-zinc-800 dark:bg-zinc-900/70">
                     {preview?.src ? (
                       <img
                         src={preview.src}
@@ -38,7 +38,10 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                         className="h-full w-full object-cover"
                       />
                     ) : (
-                      <span>{project.visibilityBadge}</span>
+                      <div className="flex flex-col items-center gap-1.5 opacity-45 transition group-hover:opacity-75">
+                        <div className="h-1.5 w-8 rounded-full bg-slate-400 dark:bg-zinc-600" />
+                        <div className="h-1.5 w-5 rounded-full bg-sky-500/70" />
+                      </div>
                     )}
                   </div>
                 </div>
