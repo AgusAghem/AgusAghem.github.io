@@ -1,13 +1,26 @@
 import type { Locale } from '../context/LocaleContext';
 
+export interface ProjectMediaItem {
+  id: string;
+  type: 'image' | 'video';
+  title: string;
+  caption: string;
+  /** Replace with real path in `public/media/...` (e.g. `/media/nexo/agent-chat.png`) when ready. */
+  src?: string;
+}
+
 export interface ProjectCaseStudy {
   id: string;
   title: string;
   contextBadge: string;
   visibilityBadge: string;
   summary: string;
+  problemContext: string;
+  keyFeatures: string[];
   architectureHighlights: string[];
   stack: string[];
+  liveDemoUrl?: string;
+  media: ProjectMediaItem[];
 }
 
 export interface ExperienceItem {
@@ -33,88 +46,124 @@ export interface SkillGroup {
 
 export interface PortfolioContent {
   nav: {
-    projects: string;
+    about: string;
     experience: string;
+    projects: string;
     skills: string;
-    contact: string;
     themeToLight: string;
     themeToDark: string;
   };
   hero: {
-    eyebrow: string;
     name: string;
     headline: string;
-    description: string;
-    ctaPrimary: string;
-    ctaContact: string;
+    tagline: string;
+    location: string;
   };
+  about: string[];
   sections: {
-    projectsTitle: string;
-    projectsSubtitle: string;
-    showArchitecture: string;
-    hideArchitecture: string;
+    aboutTitle: string;
     experienceTitle: string;
     educationTitle: string;
+    projectsTitle: string;
     skillsTitle: string;
-    skillsSubtitle: string;
+    openCaseStudy: string;
+    closeCaseStudy: string;
+    problemLabel: string;
+    featuresLabel: string;
+    architectureLabel: string;
+    mediaLabel: string;
+    mediaMockupNotice: string;
+    liveDemoLabel: string;
   };
   projects: ProjectCaseStudy[];
   experience: ExperienceItem[];
   education: EducationItem[];
   skills: SkillGroup[];
   footer: {
-    title: string;
-    subtitle: string;
+    note: string;
     emailCta: string;
-    rights: string;
   };
 }
 
 export const portfolioContent: Record<Locale, PortfolioContent> = {
   en: {
     nav: {
-      projects: 'Case Studies',
+      about: 'About',
       experience: 'Experience',
+      projects: 'Projects',
       skills: 'Skills',
-      contact: 'Contact',
       themeToLight: 'Switch to light mode',
       themeToDark: 'Switch to dark mode',
     },
     hero: {
-      eyebrow: 'Córdoba, Argentina · Computer Engineering (2027)',
       name: 'Agustín María Aghem',
-      headline: 'Backend & Full-Stack Engineer building .NET, TypeScript & Applied AI Systems.',
-      description:
-        'Final-year Computer Engineering student focused on clean backend architecture, relational data design, and reliable tool-calling AI subsystems with deterministic guardrails.',
-      ctaPrimary: 'Explore Case Studies',
-      ctaContact: 'Get in Touch',
+      headline: 'Backend & Full-Stack Engineer',
+      tagline:
+        'I build clean .NET and TypeScript systems, relational data architectures, and reliable AI tool-calling workflows.',
+      location: 'Córdoba, Argentina · Computer Engineering (2027)',
     },
+    about: [
+      'I am a final-year Computer Engineering student at Universidad Blas Pascal with hands-on experience across .NET, TypeScript, React, and PostgreSQL. I focus on backend architecture, clean domain boundaries, and database security.',
+      'Currently at Nexo Kinetics, I work on the Nexo IA tool-calling agent subsystem and Nexo CRM automations inside the ErgoLab platform—combining LLM orchestration with strict read-only SQL views, row-level security, and human-confirmed actions.',
+      'Outside industry work, I design modular full-stack systems like Football Manager System (.NET + React) and data-driven desktop tools like StockForecastingApp (Python + Polars + Prophet).',
+    ],
     sections: {
-      projectsTitle: 'Selected Engineering Case Studies',
-      projectsSubtitle:
-        'Architecture breakdowns of real systems I built across industry, personal engineering, and academic work.',
-      showArchitecture: 'View architecture & decisions',
-      hideArchitecture: 'Hide architecture details',
+      aboutTitle: 'About',
       experienceTitle: 'Experience',
       educationTitle: 'Education',
+      projectsTitle: 'Selected Projects',
       skillsTitle: 'Technical Skills',
-      skillsSubtitle: 'Core languages, frameworks, data stores, and AI engineering practices.',
+      openCaseStudy: 'Inspect case study',
+      closeCaseStudy: 'Close (Esc)',
+      problemLabel: 'Context & Problem',
+      featuresLabel: 'Key Features',
+      architectureLabel: 'Why It Was Built This Way',
+      mediaLabel: 'Screens & Workflow Previews',
+      mediaMockupNotice: 'Mockup placeholder — ready for real screenshots & workflow videos.',
+      liveDemoLabel: 'Live Demo',
     },
     projects: [
       {
         id: 'nexo-ia-crm',
         title: 'Nexo IA & Nexo CRM (ErgoLab)',
-        contextBadge: 'Industry · Nexo Kinetics',
+        contextBadge: 'Nexo Kinetics',
         visibilityBadge: 'Private Repo',
         summary:
           'Tool-calling AI assistant subsystem and CRM automation workflows inside a sports biomechanics and athlete-monitoring platform.',
+        problemContext:
+          'Coaches needed fast answers from athlete test histories, attendance, and schedules without exposing raw database tables or letting an LLM mutate records unguarded.',
+        keyFeatures: [
+          'Natural-language querying over athlete profiles, jump tests, bilateral asymmetries, and calendar bookings.',
+          'Inline visual analysis cards (ranking, z-score, distribution) rendered on the ErgoLab desktop client.',
+          'Multi-action write proposals (`propose_actions`) requiring a single explicit coach confirmation before execution.',
+          'CRM automation views and trial profile pipelines supporting coach onboarding and follow-ups.',
+        ],
         architectureHighlights: [
-          'Built the nexo-ia conversational subsystem on Supabase Edge Functions with structured tool-calling (`run_sql`, `analysis`, `propose_actions`, `respond`).',
-          'Implemented 14+ read-only PostgreSQL views (`nexo_ai` schema) enforcing strict tenant isolation via `app.coach_id` session context and Row-Level Security.',
-          'Added SQL guard checks and single-confirmation multi-action executors so write operations never run silently without user approval.',
-          'Contributed to Nexo CRM automations, trial profile views, and React + TypeScript + Tailwind UI inside a Tauri monorepo.',
+          'Isolated the LLM behind 14+ read-only PostgreSQL views (`nexo_ai` schema) running inside read-only transactions with `app.coach_id` session context and Row-Level Security.',
+          'Enforced SQL guardrails and strict tool schemas (`run_sql`, `analysis`, `propose_actions`, `respond`) on Supabase Edge Functions so write actions never bypass user confirmation.',
+          'Shared one backend edge function across both Desktop and Coach clients, gating desktop-only HTML/SVG chart tools via explicit capability flags.',
         ],
         stack: ['TypeScript', 'React', 'Tauri', 'Supabase', 'PostgreSQL', 'Edge Functions', 'LLM Tool Calling'],
+        media: [
+          {
+            id: 'nexo-screen-1',
+            type: 'image',
+            title: 'Nexo IA Assistant & Inline Jump Analysis',
+            caption: 'Mockup slot: Desktop chat panel rendering z-score / asymmetry comparison cards.',
+          },
+          {
+            id: 'nexo-video-1',
+            type: 'video',
+            title: 'Confirmed Multi-Action Workflow',
+            caption: 'Mockup slot: Coach asking Nexo IA to schedule sessions and confirming `propose_actions`.',
+          },
+          {
+            id: 'nexo-screen-2',
+            type: 'image',
+            title: 'Nexo CRM Automation & Trial Profiles',
+            caption: 'Mockup slot: CRM pipeline views and automated follow-up triggers.',
+          },
+        ],
       },
       {
         id: 'fms',
@@ -123,59 +172,103 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
         visibilityBadge: 'Private Repo',
         summary:
           'Modular monolith backend in .NET paired with a React + TypeScript frontend for managing football leagues, teams, matches, and player statistics.',
+        problemContext:
+          'Designed to practice clean domain boundaries in .NET without premature microservices overhead, keeping API contracts and frontend slices tightly aligned.',
+        keyFeatures: [
+          'Dedicated domain modules for Identity, League, Match, Statistics, and Team management.',
+          'Role-based access flows and OpenAPI-documented REST endpoints.',
+          'Interactive league tables, match scheduling, and team management views in React + TypeScript.',
+          'Containerized deployment setup with Docker Compose and Caddy reverse proxy.',
+        ],
         architectureHighlights: [
-          'Structured the .NET solution into isolated domain modules (Identity, League, Match, Statistics, Team) with a SharedKernel and OpenAPI contract.',
-          'Implemented unit and integration test suites (`FMS.UnitTests`, `FMS.IntegrationTests`) alongside Docker Compose and Caddy reverse-proxy configs.',
-          'Built a feature-sliced React + TypeScript + Vite frontend with strict contract typing, TanStack Query patterns, and Vitest + MSW test coverage.',
+          'Chose a Modular Monolith in .NET (`FMS.SharedKernel` + isolated module projects) to get strong domain encapsulation with single-process simplicity.',
+          'Backed the API with dedicated `FMS.UnitTests` and `FMS.IntegrationTests` plus an exported `openapi/v1.json` contract as the single source of truth for the frontend.',
+          'Structured the React + Vite frontend with Feature-Sliced Design, strict TypeScript DTO contracts, TanStack Query, and Vitest + MSW HTTP tests.',
         ],
         stack: ['C#', '.NET', 'PostgreSQL / SQL', 'React', 'TypeScript', 'Vite', 'Vitest', 'Docker'],
+        media: [
+          {
+            id: 'fms-screen-1',
+            type: 'image',
+            title: 'League & Standings Dashboard',
+            caption: 'Mockup slot: Main league overview with standings, fixtures, and role-based navigation.',
+          },
+          {
+            id: 'fms-video-1',
+            type: 'video',
+            title: 'Match Creation & Live Stats Flow',
+            caption: 'Mockup slot: End-to-end match recording flow hitting the .NET API.',
+          },
+        ],
       },
       {
         id: 'stock-forecasting',
         title: 'StockForecastingApp',
-        contextBadge: 'Academic Capstone · UBP 2026',
+        contextBadge: 'Academic Capstone · UBP',
         visibilityBadge: 'Private Repo',
         summary:
           'Desktop demand-forecasting and inventory replenishment system connecting ERP sales history to declarative data pipelines and time-series models.',
+        problemContext:
+          'Distributors with thousands of SKUs struggle with stockouts on seasonal items and overstock on sporadic spare parts when relying on manual averages.',
+        keyFeatures: [
+          'Multi-horizon demand forecasting (1–12 months) with 80% confidence intervals and interactive vector charts.',
+          'Automatic stockout urgency ranking (Critical, High, Preventive) with CSV purchase-order export.',
+          'Big Data inspection panel showing Syntetos-Boylan classification, Pareto ABC curves, and Polars execution plans.',
+          'ERP REST API ingestion plus SQLite and ZSTD-compressed Apache Parquet portability.',
+        ],
         architectureHighlights: [
-          'Designed a declarative Polars (`LazyFrame`) pipeline for high-throughput aggregation, Syntetos-Boylan demand classification, and ABC Pareto analysis.',
-          'Integrated three forecasting strategies matched to product history: Meta Prophet (long seasonal series), Scikit-learn Ridge regression, and Croston-SBA (intermittent demand).',
-          'Built a native PySide6 (Qt6) UI with custom `QPainter` interactive charts, SQLite + Apache Parquet ZSTD storage, and paginated REST ERP ingestion.',
+          'Used Polars `LazyFrame` pipelines (`.pipe()`) instead of eager Pandas loops to process thousands of SKUs and multi-year daily movements declaratively.',
+          'Matched forecasting algorithms to each SKU profile: Meta Prophet (>3 years seasonal history), Scikit-learn Ridge regression (medium/stable), and Croston-SBA (intermittent demand).',
+          'Built custom HiDPI vector charts in PySide6 (`QPainter`) with wheel zoom and pan, maintaining binary `.NET Ticks` compatibility with legacy `.db3` SQLite files.',
         ],
         stack: ['Python 3.12', 'Polars', 'Meta Prophet', 'Scikit-learn', 'PySide6 (Qt6)', 'SQLite', 'Parquet'],
+        media: [
+          {
+            id: 'sf-screen-1',
+            type: 'image',
+            title: 'Product Forecast & 80% Confidence Chart',
+            caption: 'Mockup slot: Custom QPainter historical + forecast chart with accuracy gauge.',
+          },
+          {
+            id: 'sf-video-1',
+            type: 'video',
+            title: 'Stockout Detection & Polars Pipeline',
+            caption: 'Mockup slot: Filtering critical SKUs and inspecting the LazyFrame physical plan.',
+          },
+        ],
       },
     ],
     experience: [
       {
         role: 'Software Developer — Full Stack & AI (Internship → Ongoing)',
         company: 'Nexo Kinetics',
-        period: 'Sep 2026 – Present',
-        location: 'Córdoba, Argentina (Hybrid)',
+        period: 'SEP 2026 — PRESENT',
+        location: 'Córdoba, Argentina',
         bullets: [
           'Architected and integrated the Nexo IA tool-calling agent subsystem on Supabase Edge Functions for secure analytical querying and confirmed multi-action workflows.',
-          'Built read-only PostgreSQL views (`nexo_ai`), RPC functions, and CRM automation pipelines with strict multi-tenant row-level security.',
-          'Developed React, TypeScript, and Tailwind CSS features inside the ErgoLab Tauri monorepo, including interactive jump-test and asymmetry diagnostics.',
+          'Built read-only PostgreSQL views (`nexo_ai`), RPC functions, and Nexo CRM automation pipelines with strict multi-tenant row-level security.',
+          'Developed React, TypeScript, and Tailwind CSS features inside the ErgoLab Tauri monorepo.',
         ],
         stack: ['React', 'TypeScript', 'Tauri', 'Supabase', 'PostgreSQL', 'Edge Functions', 'LLM Tool Calling'],
       },
     ],
     education: [
       {
-        degree: 'Computer Engineering (Ingeniería Informática)',
-        institution: 'Universidad Blas Pascal — Córdoba, Argentina',
-        period: 'Final Year · Expected 2027',
-        details: 'GPA: 3.67 / 4.0 · Focus on OOP, software architecture, databases, and systems integration.',
+        degree: 'Computer Engineering',
+        institution: 'Universidad Blas Pascal',
+        period: 'EXPECTED 2027',
+        details: 'GPA 3.67 / 4.0 · Software architecture, OOP, databases, and systems integration.',
       },
       {
-        degree: 'Industrial Engineering (Foundational Studies)',
-        institution: 'FCEFyN — National University of Córdoba (UNC)',
-        period: '2020 – 2022',
-        details: 'Analytical foundation in logic, calculus, linear algebra, physics, and chemistry.',
+        degree: 'Industrial Engineering (Foundational)',
+        institution: 'FCEFyN — National University of Córdoba',
+        period: '2020 — 2022',
+        details: 'Logic, calculus, linear algebra, physics, and analytical problem-solving.',
       },
     ],
     skills: [
       {
-        category: 'Backend & Databases',
+        category: 'Backend & Data',
         items: ['C# / .NET', 'Node.js / NestJS', 'REST APIs', 'Entity Framework', 'PostgreSQL', 'SQL Server', 'SQLite'],
       },
       {
@@ -183,65 +276,97 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
         items: ['React', 'TypeScript', 'Next.js', 'Vite', 'Tailwind CSS', 'HTML5 / CSS3'],
       },
       {
-        category: 'AI & Data Systems',
-        items: ['LLM Tool Calling', 'Multi-Agent Harnesses', 'Prompt Engineering', 'Polars', 'Meta Prophet', 'Scikit-learn'],
+        category: 'AI & Analytics',
+        items: ['LLM Tool Calling', 'Agent Harnesses', 'Prompt Engineering', 'Polars', 'Meta Prophet', 'Scikit-learn'],
       },
       {
-        category: 'Architecture & Tooling',
-        items: ['Clean Architecture', 'Modular Monoliths', 'Unit & Integration Testing', 'Docker', 'Git / GitHub Actions'],
+        category: 'Engineering & Ops',
+        items: ['Clean Architecture', 'Modular Monoliths', 'Unit & Integration Tests', 'Docker', 'Git / GitHub Actions'],
       },
     ],
     footer: {
-      title: "Let's connect",
-      subtitle: 'Open to Junior Backend (.NET / TypeScript), Full-Stack, and Applied AI Engineering opportunities.',
+      note: 'Built with React, TypeScript, Vite & Tailwind CSS. Set in IBM Plex Sans & IBM Plex Mono.',
       emailCta: 'agusaghem@gmail.com',
-      rights: 'Built with React, TypeScript, Vite & Tailwind CSS.',
     },
   },
   es: {
     nav: {
-      projects: 'Proyectos',
+      about: 'Sobre mí',
       experience: 'Experiencia',
+      projects: 'Proyectos',
       skills: 'Habilidades',
-      contact: 'Contacto',
       themeToLight: 'Cambiar a modo claro',
       themeToDark: 'Cambiar a modo oscuro',
     },
     hero: {
-      eyebrow: 'Córdoba, Argentina · Ingeniería Informática (2027)',
       name: 'Agustín María Aghem',
-      headline: 'Desarrollador Backend & Full-Stack en .NET, TypeScript y Sistemas de IA Aplicada.',
-      description:
-        'Estudiante avanzado de Ingeniería Informática enfocado en arquitectura limpia, diseño de bases de datos relacionales y subsistemas de IA con tool-calling y guardrails determinísticos.',
-      ctaPrimary: 'Ver Casos de Estudio',
-      ctaContact: 'Contactar',
+      headline: 'Desarrollador Backend & Full-Stack',
+      tagline:
+        'Construyo sistemas en .NET y TypeScript, arquitecturas de datos relacionales y flujos confiables de IA con tool-calling.',
+      location: 'Córdoba, Argentina · Ingeniería Informática (2027)',
     },
+    about: [
+      'Soy estudiante avanzado de Ingeniería Informática en la Universidad Blas Pascal con experiencia práctica en .NET, TypeScript, React y PostgreSQL. Me enfoco en arquitectura backend, límites claros de dominio y seguridad en bases de datos.',
+      'Actualmente en Nexo Kinetics trabajo en el subsistema de agentes Nexo IA y automatizaciones de Nexo CRM dentro de ErgoLab—combinando orquestación de LLMs con vistas SQL read-only, Row-Level Security y acciones confirmadas por el usuario.',
+      'Por fuera de la industria, diseño sistemas full-stack modulares como Football Manager System (.NET + React) y herramientas de escritorio orientadas a datos como StockForecastingApp (Python + Polars + Prophet).',
+    ],
     sections: {
-      projectsTitle: 'Casos de Estudio Técnicos',
-      projectsSubtitle:
-        'Desglose de arquitectura de sistemas reales desarrollados en industria, proyectos propios y trabajo académico.',
-      showArchitecture: 'Ver arquitectura y decisiones',
-      hideArchitecture: 'Ocultar detalles de arquitectura',
+      aboutTitle: 'Sobre mí',
       experienceTitle: 'Experiencia',
-      educationTitle: 'Formación Académica',
+      educationTitle: 'Formación',
+      projectsTitle: 'Proyectos Destacados',
       skillsTitle: 'Habilidades Técnicas',
-      skillsSubtitle: 'Lenguajes, frameworks, bases de datos y prácticas de ingeniería de IA.',
+      openCaseStudy: 'Ver caso de estudio',
+      closeCaseStudy: 'Cerrar (Esc)',
+      problemLabel: 'Contexto y Problema',
+      featuresLabel: 'Funcionalidades Clave',
+      architectureLabel: 'Decisiones de Arquitectura',
+      mediaLabel: 'Pantallas y Flujos',
+      mediaMockupNotice: 'Vista mockup — lista para reemplazar con capturas y videos reales.',
+      liveDemoLabel: 'Demo en Vivo',
     },
     projects: [
       {
         id: 'nexo-ia-crm',
         title: 'Nexo IA & Nexo CRM (ErgoLab)',
-        contextBadge: 'Industria · Nexo Kinetics',
+        contextBadge: 'Nexo Kinetics',
         visibilityBadge: 'Repo Privado',
         summary:
           'Subsistema de agente con tool-calling y flujos de automatización CRM dentro de una plataforma de biomecánica y monitoreo deportivo.',
+        problemContext:
+          'Los entrenadores necesitaban respuestas rápidas sobre historiales de tests, asistencia y agenda sin exponer tablas crudas ni permitir que un LLM modifique datos sin control.',
+        keyFeatures: [
+          'Consultas en lenguaje natural sobre atletas, tests de salto, asimetrías bilaterales y reservas.',
+          'Tarjetas visuales de análisis en línea (ranking, z-score, distribución) en la app de escritorio.',
+          'Propuestas multi-acción (`propose_actions`) que requieren una única confirmación explícita antes de ejecutarse.',
+          'Vistas de automatización y perfiles de prueba para el seguimiento comercial en Nexo CRM.',
+        ],
         architectureHighlights: [
-          'Diseño e implementación del subsistema conversacional nexo-ia sobre Supabase Edge Functions con tool-calling estructurado (`run_sql`, `analysis`, `propose_actions`, `respond`).',
-          'Creación de más de 14 vistas read-only en PostgreSQL (esquema `nexo_ai`) con aislamiento estricto por inquilino mediante `app.coach_id` y Row-Level Security.',
-          'Validación SQL y ejecutores multi-acción con confirmación única para evitar escrituras silenciosas sin aprobación del usuario.',
-          'Desarrollo de automatizaciones en Nexo CRM, vistas de perfiles de prueba y componentes React + TypeScript + Tailwind en monorepo Tauri.',
+          'Aislamiento del LLM detrás de más de 14 vistas read-only en PostgreSQL (`nexo_ai`) dentro de transacciones de solo lectura con contexto `app.coach_id` y RLS.',
+          'Guardrails SQL y esquemas estrictos (`run_sql`, `analysis`, `propose_actions`, `respond`) en Supabase Edge Functions para evitar escrituras silenciosas.',
+          'Misma Edge Function compartida entre Desktop y Coach, habilitando herramientas visuales HTML/SVG solo en clientes compatibles.',
         ],
         stack: ['TypeScript', 'React', 'Tauri', 'Supabase', 'PostgreSQL', 'Edge Functions', 'LLM Tool Calling'],
+        media: [
+          {
+            id: 'nexo-screen-1',
+            type: 'image',
+            title: 'Asistente Nexo IA y Análisis de Saltos',
+            caption: 'Espacio mockup: Panel de chat renderizando gráficos z-score / asimetrías.',
+          },
+          {
+            id: 'nexo-video-1',
+            type: 'video',
+            title: 'Flujo Multi-Acción Confirmado',
+            caption: 'Espacio mockup: Entrenador agendando sesiones y confirmando `propose_actions`.',
+          },
+          {
+            id: 'nexo-screen-2',
+            type: 'image',
+            title: 'Nexo CRM y Perfiles de Prueba',
+            caption: 'Espacio mockup: Vistas de automatización CRM y seguimiento.',
+          },
+        ],
       },
       {
         id: 'fms',
@@ -250,34 +375,78 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
         visibilityBadge: 'Repo Privado',
         summary:
           'Monolito modular en .NET junto a un frontend en React + TypeScript para la gestión de ligas, equipos, partidos y estadísticas.',
+        problemContext:
+          'Diseñado para aplicar límites limpios de dominio en .NET sin la complejidad prematura de microservicios, manteniendo contratos API y frontend sincronizados.',
+        keyFeatures: [
+          'Módulos de dominio dedicados para Identity, League, Match, Statistics y Team.',
+          'Flujos con control de acceso por rol y endpoints REST documentados con OpenAPI.',
+          'Tablas de posiciones, programación de partidos y gestión de planteles en React + TypeScript.',
+          'Entorno contenerizado con Docker Compose y reverse proxy Caddy.',
+        ],
         architectureHighlights: [
-          'Estructuración de la solución .NET en módulos de dominio aislados (Identity, League, Match, Statistics, Team) con SharedKernel y contrato OpenAPI.',
-          'Implementación de suites de pruebas unitarias y de integración (`FMS.UnitTests`, `FMS.IntegrationTests`) junto a Docker Compose y Caddy.',
-          'Frontend en React + TypeScript + Vite con tipado estricto de contratos, patrones de TanStack Query y tests con Vitest + MSW.',
+          'Arquitectura de Monolito Modular en .NET (`FMS.SharedKernel` + módulos aislados) para lograr encapsulación fuerte con despliegue simple.',
+          'Respaldado por `FMS.UnitTests`, `FMS.IntegrationTests` y un contrato `openapi/v1.json` como única fuente de verdad.',
+          'Frontend en React + Vite con Feature-Sliced Design, contratos TypeScript estrictos, TanStack Query y tests con Vitest + MSW.',
         ],
         stack: ['C#', '.NET', 'PostgreSQL / SQL', 'React', 'TypeScript', 'Vite', 'Vitest', 'Docker'],
+        media: [
+          {
+            id: 'fms-screen-1',
+            type: 'image',
+            title: 'Panel de Liga y Posiciones',
+            caption: 'Espacio mockup: Vista principal de tabla, fixture y navegación por rol.',
+          },
+          {
+            id: 'fms-video-1',
+            type: 'video',
+            title: 'Carga de Partido y Estadísticas',
+            caption: 'Espacio mockup: Flujo completo conectado a la API .NET.',
+          },
+        ],
       },
       {
         id: 'stock-forecasting',
         title: 'StockForecastingApp',
-        contextBadge: 'Proyecto Final · UBP 2026',
+        contextBadge: 'Proyecto Final · UBP',
         visibilityBadge: 'Repo Privado',
         summary:
           'Aplicación de escritorio para pronóstico de demanda y reposición de stock conectando historial ERP con pipelines declarativos y modelos de IA.',
+        problemContext:
+          'Distribuidoras con miles de SKUs sufren quiebres de stock en picos estacionales y sobrestock en repuestos esporádicos al comprar con promedios simples.',
+        keyFeatures: [
+          'Pronósticos de 1 a 12 meses con bandas de confianza del 80% y gráficos vectoriales interactivos.',
+          'Detección de faltantes ordenada por urgencia (Crítico, Alto, Preventivo) exportable a CSV.',
+          'Panel Big Data con clasificación Syntetos-Boylan, curva ABC de Pareto y plan físico de Polars.',
+          'Ingesta vía API REST de ERP más almacenamiento local en SQLite y Apache Parquet ZSTD.',
+        ],
         architectureHighlights: [
-          'Pipeline declarativo con Polars (`LazyFrame`) para agregaciones de alto rendimiento, clasificación Syntetos-Boylan y análisis ABC de Pareto.',
-          'Selección automática entre tres modelos según historial: Meta Prophet (series largas), regresión Ridge con Scikit-learn y Croston-SBA (demanda intermitente).',
-          'Interfaz nativa en PySide6 (Qt6) con gráficos vectoriales `QPainter`, almacenamiento SQLite + Parquet ZSTD e ingesta paginada vía API REST.',
+          'Pipeline declarativo con Polars `LazyFrame` (`.pipe()`) para procesar miles de artículos y años de movimientos diarios sin bucles costosos.',
+          'Selección automática de modelo según historial: Meta Prophet (>3 años estacionales), Ridge de Scikit-learn y Croston-SBA (demanda intermitente).',
+          'Gráficos HiDPI personalizados en PySide6 (`QPainter`) con zoom/arrastre y compatibilidad binaria `.NET Ticks` para bases `.db3`.',
         ],
         stack: ['Python 3.12', 'Polars', 'Meta Prophet', 'Scikit-learn', 'PySide6 (Qt6)', 'SQLite', 'Parquet'],
+        media: [
+          {
+            id: 'sf-screen-1',
+            type: 'image',
+            title: 'Predicción y Banda de Confianza 80%',
+            caption: 'Espacio mockup: Gráfico QPainter histórico + proyección futura.',
+          },
+          {
+            id: 'sf-video-1',
+            type: 'video',
+            title: 'Detección de Faltantes y Plan Polars',
+            caption: 'Espacio mockup: Filtrado de SKUs críticos e inspección del LazyFrame.',
+          },
+        ],
       },
     ],
     experience: [
       {
         role: 'Desarrollador de Software — Full Stack & IA (Pasantía → Continuidad)',
         company: 'Nexo Kinetics',
-        period: 'Sep 2026 – Actualidad',
-        location: 'Córdoba, Argentina (Híbrido)',
+        period: 'SEP 2026 — ACTUALIDAD',
+        location: 'Córdoba, Argentina',
         bullets: [
           'Diseño e integración del subsistema de agentes Nexo IA sobre Supabase Edge Functions para consultas analíticas seguras y flujos multi-acción confirmados.',
           'Desarrollo de vistas read-only en PostgreSQL (`nexo_ai`), funciones RPC y automatizaciones en Nexo CRM con aislamiento multi-tenant (RLS).',
@@ -289,20 +458,20 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
     education: [
       {
         degree: 'Ingeniería Informática',
-        institution: 'Universidad Blas Pascal — Córdoba, Argentina',
-        period: 'Último año · Egreso previsto: 2027',
-        details: 'GPA: 3.67 / 4.0 · Enfoque en POO, arquitectura de software, bases de datos e integración de sistemas.',
+        institution: 'Universidad Blas Pascal',
+        period: 'EGRESO PREVISTO 2027',
+        details: 'GPA 3.67 / 4.0 · Arquitectura de software, POO, bases de datos e integración de sistemas.',
       },
       {
         degree: 'Ingeniería Industrial (Ciclo Básico)',
-        institution: 'FCEFyN — Universidad Nacional de Córdoba (UNC)',
-        period: '2020 – 2022',
-        details: 'Base analítica en lógica, cálculo, álgebra lineal, física y química.',
+        institution: 'FCEFyN — Universidad Nacional de Córdoba',
+        period: '2020 — 2022',
+        details: 'Lógica, cálculo, álgebra lineal, física y pensamiento analítico.',
       },
     ],
     skills: [
       {
-        category: 'Backend & Bases de Datos',
+        category: 'Backend & Datos',
         items: ['C# / .NET', 'Node.js / NestJS', 'APIs REST', 'Entity Framework', 'PostgreSQL', 'SQL Server', 'SQLite'],
       },
       {
@@ -310,19 +479,17 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
         items: ['React', 'TypeScript', 'Next.js', 'Vite', 'Tailwind CSS', 'HTML5 / CSS3'],
       },
       {
-        category: 'IA & Sistemas de Datos',
-        items: ['LLM Tool Calling', 'Arneses Multi-Agente', 'Ingeniería de Prompts', 'Polars', 'Meta Prophet', 'Scikit-learn'],
+        category: 'IA & Analítica',
+        items: ['LLM Tool Calling', 'Arneses de Agentes', 'Ingeniería de Prompts', 'Polars', 'Meta Prophet', 'Scikit-learn'],
       },
       {
-        category: 'Arquitectura & Herramientas',
+        category: 'Ingeniería & Ops',
         items: ['Arquitectura Limpia', 'Monolitos Modulares', 'Tests Unitarios / Integración', 'Docker', 'Git / GitHub Actions'],
       },
     ],
     footer: {
-      title: 'Conectemos',
-      subtitle: 'Disponible para oportunidades Junior en Backend (.NET / TypeScript), Full-Stack e Ingeniería de IA Aplicada.',
+      note: 'Desarrollado con React, TypeScript, Vite y Tailwind CSS. Tipografía IBM Plex Sans & IBM Plex Mono.',
       emailCta: 'agusaghem@gmail.com',
-      rights: 'Desarrollado con React, TypeScript, Vite y Tailwind CSS.',
     },
   },
 };
