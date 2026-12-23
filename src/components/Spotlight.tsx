@@ -2,36 +2,70 @@ import { useEffect, useRef } from 'react';
 import { useTheme } from '../context/ThemeContext';
 
 /**
- * Subtle cursor-following radial spotlight inspired by Brittany Chiang's portfolio.
- * Uses direct DOM CSS variables inside requestAnimationFrame to avoid React re-renders.
+ * Two-layer cursor spotlight:
+ *  - Core layer tracks the pointer 1:1 for zero perceived lag.
+ *  - Trail layer smoothly interpolates (lerp) behind the pointer, creating a
+ *    subtle fading aura when moving quickly and settling when still.
  */
 export function Spotlight() {
-  const ref = useRef<HTMLDivElement>(null);
+  const coreRef = useRef<HTMLDivElement>(null);
+  const trailRef = useRef<HTMLDivElement>(null);
   const { theme } = useTheme();
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    const core = coreRef.current;
+    const trail = trailRef.current;
+    if (!core || !trail) return;
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let targetX = window.innerWidth * 0.35;
+    let targetY = window.innerHeight * 0.35;
+    let trailX = targetX;
+    let trailY = targetY;
     let frame = 0;
-    let x = window.innerWidth * 0.35;
-    let y = window.innerHeight * 0.25;
 
-    const update = () => {
-      el.style.setProperty('--spot-x', `${x}px`);
-      el.style.setProperty('--spot-y', `${y}px`);
-      frame = 0;
+    const applyVars = () => {
+      core.style.setProperty('--spot-x', `${targetX}px`);
+      core.style.setProperty('--spot-y', `${targetY}px`);
+      trail.style.setProperty('--trail-x', `${trailX}px`);
+      trail.style.setProperty('--trail-y', `${trailY}px`);
     };
 
-    const onPointerMove = (e: PointerEvent) => {
-      x = e.clientX;
-      y = e.clientY;
-      if (!frame) {
-        frame = window.requestAnimationFrame(update);
+    const tick = () => {
+      if (reducedMotion) {
+        trailX = targetX;
+        trailY = targetY;
+        applyVars();
+        frame = 0;
+        return;
+      }
+
+      const dx = targetX - trailX;
+      const dy = targetY - trailY;
+      trailX += dx * 0.12;
+      trailY += dy * 0.12;
+      applyVars();
+
+      if (Math.abs(dx) > 0.35 || Math.abs(dy) > 0.35) {
+        frame = window.requestAnimationFrame(tick);
+      } else {
+        trailX = targetX;
+        trailY = targetY;
+        applyVars();
+        frame = 0;
       }
     };
 
-    update();
+    const onPointerMove = (e: PointerEvent) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (!frame) {
+        frame = window.requestAnimationFrame(tick);
+      }
+    };
+
+    applyVars();
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     return () => {
       window.removeEventListener('pointermove', onPointerMove);
@@ -39,17 +73,30 @@ export function Spotlight() {
     };
   }, []);
 
-  const gradient =
+  const coreGradient =
     theme === 'dark'
-      ? 'radial-gradient(600px at var(--spot-x, 35%) var(--spot-y, 35%), rgba(56, 189, 248, 0.11), transparent 70%)'
-      : 'radial-gradient(600px at var(--spot-x, 35%) var(--spot-y, 35%), rgba(148, 163, 184, 0.14), transparent 70%)';
+      ? 'radial-gradient(520px at var(--spot-x, 35%) var(--spot-y, 35%), rgba(56, 189, 248, 0.09), transparent 70%)'
+      : 'radial-gradient(520px at var(--spot-x, 35%) var(--spot-y, 35%), rgba(148, 163, 184, 0.12), transparent 70%)';
+
+  const trailGradient =
+    theme === 'dark'
+      ? 'radial-gradient(720px at var(--trail-x, 35%) var(--trail-y, 35%), rgba(56, 189, 248, 0.055), transparent 75%)'
+      : 'radial-gradient(720px at var(--trail-x, 35%) var(--trail-y, 35%), rgba(148, 163, 184, 0.07), transparent 75%)';
 
   return (
-    <div
-      ref={ref}
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300"
-      style={{ background: gradient }}
-    />
+    <>
+      <div
+        ref={trailRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-30"
+        style={{ background: trailGradient }}
+      />
+      <div
+        ref={coreRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-30"
+        style={{ background: coreGradient }}
+      />
+    </>
   );
 }
