@@ -6,7 +6,7 @@ export function Footer() {
   const { footer } = portfolioContent[locale];
 
   return (
-    <footer className="border-t border-slate-200 pt-8 text-xs text-slate-500 dark:border-zinc-800 dark:text-zinc-500">
+    <footer id="footer" className="border-t border-slate-200 pt-8 text-xs text-slate-500 dark:border-zinc-800 dark:text-zinc-500">
       <p className="leading-relaxed">{footer.note}</p>
       <p className="mt-2 font-mono">
         © {new Date().getFullYear()} Agustín María Aghem ·{' '}

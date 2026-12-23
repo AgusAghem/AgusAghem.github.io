@@ -21,7 +21,7 @@ export function Sidebar({ activeSection }: SidebarProps) {
   ];
 
   return (
-    <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[40%] lg:flex-col lg:justify-between lg:py-24">
+    <header id="sidebar" className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[40%] lg:flex-col lg:justify-between lg:py-24">
       <div>
         <p className="font-mono text-xs font-medium uppercase tracking-widest text-sky-700 dark:text-sky-400">
           {hero.location}
@@ -40,7 +40,7 @@ export function Sidebar({ activeSection }: SidebarProps) {
         </p>
 
         {/* Vertical Section Nav (Desktop) */}
-        <nav aria-label="In-page navigation" className="hidden lg:block">
+        <nav id="sidebar-nav" aria-label="In-page navigation" className="hidden lg:block">
           <ul className="mt-14 w-max space-y-2">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
@@ -109,6 +109,7 @@ export function Sidebar({ activeSection }: SidebarProps) {
 
         <div className="flex items-center gap-2">
           <button
+            id="lang-toggle"
             type="button"
             onClick={toggleLocale}
             aria-label="Toggle language"
@@ -118,6 +119,7 @@ export function Sidebar({ activeSection }: SidebarProps) {
           </button>
 
           <button
+            id="theme-toggle"
             type="button"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? nav.themeToLight : nav.themeToDark}

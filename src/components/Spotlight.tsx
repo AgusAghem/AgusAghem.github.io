@@ -86,12 +86,14 @@ export function Spotlight() {
   return (
     <>
       <div
+        id="spotlight-trail"
         ref={trailRef}
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-30"
         style={{ background: trailGradient }}
       />
       <div
+        id="spotlight-core"
         ref={coreRef}
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-30"

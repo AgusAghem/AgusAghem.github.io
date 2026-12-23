@@ -93,6 +93,7 @@ export function ProjectOverlay({ project, onClose }: ProjectOverlayProps) {
 
   return (
     <div
+      id="project-overlay"
       role="dialog"
       aria-modal="true"
       aria-labelledby="case-study-title"
@@ -123,6 +124,7 @@ export function ProjectOverlay({ project, onClose }: ProjectOverlayProps) {
               </a>
             )}
             <button
+              id="project-overlay-close"
               type="button"
               onClick={onClose}
               className="rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-slate-700 transition hover:border-sky-500 hover:text-sky-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-sky-400 dark:hover:text-sky-400"
@@ -157,7 +159,7 @@ export function ProjectOverlay({ project, onClose }: ProjectOverlayProps) {
 
         {/* Media Showcase */}
         {currentMedia && (
-          <section className="mt-10">
+          <section id="project-overlay-media" className="mt-10">
             <h3 className="mb-3 font-mono text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-zinc-400">
               {sections.mediaLabel}
             </h3>

@@ -56,7 +56,7 @@ export function ExperienceSection() {
       </div>
 
       {/* Education */}
-      <div>
+      <div id="education" className="scroll-mt-24">
         <h3 className="mb-4 px-4 font-mono text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-zinc-400">
           {sections.educationTitle}
         </h3>
