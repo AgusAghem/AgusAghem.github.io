@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocale } from '../context/LocaleContext';
 import { portfolioContent, type ProjectCaseStudy, type ProjectMediaItem } from '../data/portfolio';
 
@@ -7,14 +7,29 @@ interface ProjectOverlayProps {
   onClose: () => void;
 }
 
-function MediaPreview({ item, mockupNotice }: { item: ProjectMediaItem; mockupNotice: string }) {
+function MediaPreview({
+  item,
+  mockupNotice,
+  onZoom,
+}: {
+  item: ProjectMediaItem;
+  mockupNotice: string;
+  onZoom?: () => void;
+}) {
   if (item.src && item.type === 'image') {
     return (
-      <img
-        src={item.src}
-        alt={item.title}
-        className="h-full w-full rounded-lg object-cover"
-      />
+      <button
+        type="button"
+        onClick={onZoom}
+        aria-label={`Zoom ${item.title}`}
+        className="group block w-full cursor-zoom-in overflow-hidden rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+      >
+        <img
+          src={item.src}
+          alt={item.title}
+          className="block h-auto w-full transition-transform duration-200 group-hover:scale-[1.01]"
+        />
+      </button>
     );
   }
 
@@ -66,10 +81,42 @@ export function ProjectOverlay({ project, onClose }: ProjectOverlayProps) {
   const { locale } = useLocale();
   const { sections } = portfolioContent[locale];
   const [activeMediaIdx, setActiveMediaIdx] = useState(0);
+  const [isZoomed, setIsZoomed] = useState(false);
+  const lightboxRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     setActiveMediaIdx(0);
+    setIsZoomed(false);
   }, [project?.id]);
+
+  useEffect(() => {
+    const dialog = lightboxRef.current;
+    if (!dialog) return;
+    if (isZoomed && !dialog.open) {
+      dialog.showModal();
+    } else if (!isZoomed && dialog.open) {
+      dialog.close();
+    }
+  }, [isZoomed]);
+
+  const imageIndices = project
+    ? project.media
+        .map((m, idx) => (m.type === 'image' && m.src ? idx : -1))
+        .filter((idx) => idx !== -1)
+    : [];
+  const currentImagePos = imageIndices.indexOf(activeMediaIdx);
+
+  const goPrevImage = () => {
+    if (imageIndices.length <= 1 || currentImagePos === -1) return;
+    const prevPos = (currentImagePos - 1 + imageIndices.length) % imageIndices.length;
+    setActiveMediaIdx(imageIndices[prevPos]);
+  };
+
+  const goNextImage = () => {
+    if (imageIndices.length <= 1 || currentImagePos === -1) return;
+    const nextPos = (currentImagePos + 1) % imageIndices.length;
+    setActiveMediaIdx(imageIndices[nextPos]);
+  };
 
   useEffect(() => {
     if (!project) return;
@@ -77,7 +124,17 @@ export function ProjectOverlay({ project, onClose }: ProjectOverlayProps) {
     document.body.style.overflow = 'hidden';
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        if (isZoomed) {
+          setIsZoomed(false);
+        } else {
+          onClose();
+        }
+      } else if (isZoomed && e.key === 'ArrowLeft') {
+        goPrevImage();
+      } else if (isZoomed && e.key === 'ArrowRight') {
+        goNextImage();
+      }
     };
     window.addEventListener('keydown', onKeyDown);
 
@@ -85,7 +142,7 @@ export function ProjectOverlay({ project, onClose }: ProjectOverlayProps) {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [project, onClose]);
+  }, [project, isZoomed, activeMediaIdx, onClose]);
 
   if (!project) return null;
 
@@ -97,7 +154,9 @@ export function ProjectOverlay({ project, onClose }: ProjectOverlayProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="case-study-title"
-      className="fixed inset-0 z-50 overflow-y-auto bg-slate-50/95 backdrop-blur-md dark:bg-zinc-950/95"
+      className={`fixed inset-0 z-50 bg-slate-50/95 backdrop-blur-md dark:bg-zinc-950/95 ${
+        isZoomed ? 'overflow-hidden' : 'overflow-y-auto'
+      }`}
     >
       <div className="animate-overlay-enter mx-auto min-h-screen max-w-5xl px-6 py-10 sm:py-14">
         {/* Top bar */}
@@ -163,8 +222,22 @@ export function ProjectOverlay({ project, onClose }: ProjectOverlayProps) {
             <h3 className="mb-3 font-mono text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-zinc-400">
               {sections.mediaLabel}
             </h3>
-            <div className="aspect-video w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-              <MediaPreview item={currentMedia} mockupNotice={sections.mediaMockupNotice} />
+            <div
+              className={
+                currentMedia.src && currentMedia.type === 'image'
+                  ? 'w-full overflow-hidden rounded-xl shadow-sm'
+                  : 'aspect-video w-full overflow-hidden rounded-xl bg-white shadow-sm dark:bg-zinc-900'
+              }
+            >
+              <MediaPreview
+                item={currentMedia}
+                mockupNotice={sections.mediaMockupNotice}
+                onZoom={() => {
+                  if (currentMedia.type === 'image' && currentMedia.src) {
+                    setIsZoomed(true);
+                  }
+                }}
+              />
             </div>
 
             {project.media.length > 1 && (
@@ -231,6 +304,75 @@ export function ProjectOverlay({ project, onClose }: ProjectOverlayProps) {
           </section>
         </div>
       </div>
+
+      {currentMedia?.type === 'image' && currentMedia.src && (
+        <dialog
+          ref={lightboxRef}
+          aria-label={currentMedia.title}
+          onCancel={(e) => {
+            e.preventDefault();
+            setIsZoomed(false);
+          }}
+          onClick={(e) => {
+            if (e.target === lightboxRef.current) {
+              setIsZoomed(false);
+            }
+          }}
+          className="fixed inset-0 m-0 h-screen w-screen max-h-none max-w-none border-none bg-zinc-950/85 p-6 backdrop-blur-md backdrop:bg-transparent open:flex open:items-center open:justify-center sm:p-10"
+        >
+          {/* Discrete top-right close button */}
+          <button
+            type="button"
+            onClick={() => setIsZoomed(false)}
+            aria-label="Close lightbox"
+            className="fixed top-4 right-4 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-zinc-900/75 text-zinc-300 transition hover:bg-zinc-800 hover:text-white"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+
+          {/* Previous image button */}
+          {imageIndices.length > 1 && (
+            <button
+              type="button"
+              onClick={goPrevImage}
+              aria-label="Previous image"
+              className="fixed left-3 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-zinc-900/75 text-zinc-200 transition hover:bg-zinc-800 hover:text-white sm:left-6"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-5 w-5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+          )}
+
+          {/* Centered full-size image */}
+          <img
+            src={currentMedia.src}
+            alt={currentMedia.title}
+            className="max-h-[88vh] max-w-[90vw] rounded-lg object-contain shadow-2xl"
+          />
+
+          {/* Next image button */}
+          {imageIndices.length > 1 && (
+            <button
+              type="button"
+              onClick={goNextImage}
+              aria-label="Next image"
+              className="fixed right-3 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-zinc-900/75 text-zinc-200 transition hover:bg-zinc-800 hover:text-white sm:right-6"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-5 w-5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          )}
+
+          {/* Subtle bottom title & counter */}
+          <div className="pointer-events-none fixed bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-zinc-900/80 px-3.5 py-1 font-mono text-xs text-zinc-300">
+            {currentImagePos + 1} / {imageIndices.length} · {currentMedia.title}
+          </div>
+        </dialog>
+      )}
     </div>
   );
 }

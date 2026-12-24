@@ -16,9 +16,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
       </h2>
 
       <ul className="group/list space-y-8">
-        {projects.map((project) => {
-          const preview = project.media[0];
-          return (
+        {projects.map((project) => (
             <li
               key={project.id}
               className="transition-opacity duration-200 lg:hover:!opacity-100 lg:group-hover/list:opacity-50"
@@ -29,18 +27,8 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 onClick={() => onSelectProject(project)}
                 className="group relative grid w-full cursor-pointer gap-4 rounded-xl border border-transparent p-4 text-left transition hover:border-slate-200 hover:bg-white/80 hover:shadow-sm sm:grid-cols-8 sm:gap-6 dark:hover:border-zinc-800/80 dark:hover:bg-zinc-900/50"
               >
-                {/* Left gutter matching Experience/Education cards; renders thumbnail when media src exists */}
-                <div className="hidden sm:col-span-2 sm:block">
-                  {preview?.src && (
-                    <div className="aspect-video w-full overflow-hidden rounded-md border border-slate-200/80 dark:border-zinc-800">
-                      <img
-                        src={preview.src}
-                        alt={project.title}
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                  )}
-                </div>
+                {/* Left gutter matching Experience/Education cards */}
+                <div className="hidden sm:col-span-2 sm:block" />
 
                 {/* Project Summary & Stack */}
                 <div className="sm:col-span-6">
@@ -75,8 +63,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 </div>
               </button>
             </li>
-          );
-        })}
+        ))}
       </ul>
     </section>
   );
