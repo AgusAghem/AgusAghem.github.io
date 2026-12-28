@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .logo {
+      fill: #0284c7;
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 34px;
+      font-weight: 600;
+      letter-spacing: -1px;
+    }
+    @media (prefers-color-scheme: dark) {
+      .logo {
+        fill: #38bdf8;
+      }
+    }
+  </style>
+  <text
+    class="logo"
+    x="32"
+    y="34"
+    text-anchor="middle"
+    dominant-baseline="central"
+  >&lt;AA&gt;</text>
+</svg>
