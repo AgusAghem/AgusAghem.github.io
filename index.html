@@ -8,8 +8,23 @@
       name="description"
       content="Software Engineering portfolio of Agustín María Aghem: Full-Stack (.NET, TypeScript, PostgreSQL) and Applied AI Systems."
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        var saved = localStorage.getItem('portfolio-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
   </head>
-  <body class="bg-slate-950 text-slate-100 antialiased">
+  <body class="bg-stone-50 text-slate-800 font-sans antialiased selection:bg-sky-500/20 selection:text-sky-700 transition-colors duration-200 dark:bg-zinc-950 dark:text-zinc-300 dark:selection:bg-sky-400/20 dark:selection:text-sky-300">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

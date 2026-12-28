@@ -24,3 +24,6 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+
+# Personal learning notebook (kept local only)
+docs/DEVELOPER_FAQ.md
