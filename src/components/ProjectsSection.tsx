@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { useLocale } from '../context/LocaleContext';
 import { portfolioContent, type ProjectCaseStudy } from '../data/portfolio';
 
@@ -5,18 +6,24 @@ interface ProjectsSectionProps {
   onSelectProject: (project: ProjectCaseStudy) => void;
 }
 
+const stagger = (ms: number): CSSProperties =>
+  ({ '--stagger-delay': `${ms}ms` }) as CSSProperties;
+
 export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
   const { locale } = useLocale();
   const { sections, projects } = portfolioContent[locale];
 
   return (
     <section id="projects" className="scroll-mt-24">
-      <h2 className="mb-6 font-mono text-xs font-semibold uppercase tracking-widest text-slate-900 lg:sr-only dark:text-zinc-100">
+      <h2
+        style={stagger(540)}
+        className="animate-fade-up mb-6 font-mono text-xs font-semibold uppercase tracking-widest text-slate-900 lg:sr-only dark:text-zinc-100"
+      >
         {sections.projectsTitle}
       </h2>
 
       <ul className="group/list space-y-8">
-        {projects.map((project) => (
+        {projects.map((project, idx) => (
             <li
               key={project.id}
               className="transition-opacity duration-200 lg:hover:!opacity-100 lg:group-hover/list:opacity-50"
@@ -25,7 +32,8 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 id={`project-card-${project.id}`}
                 type="button"
                 onClick={() => onSelectProject(project)}
-                className="group relative grid w-full cursor-pointer gap-4 rounded-xl border border-transparent p-4 text-left transition hover:border-slate-200 hover:bg-white/80 hover:shadow-sm sm:grid-cols-8 sm:gap-6 dark:hover:border-zinc-800/80 dark:hover:bg-zinc-900/50"
+                style={stagger(560 + idx * 70)}
+                className="animate-fade-up group relative grid w-full cursor-pointer gap-4 rounded-xl border border-transparent p-4 text-left transition hover:border-slate-200 hover:bg-white/80 hover:shadow-sm sm:grid-cols-8 sm:gap-6 dark:hover:border-zinc-800/80 dark:hover:bg-zinc-900/50"
               >
                 {/* Left gutter matching Experience/Education cards */}
                 <div className="hidden sm:col-span-2 sm:block" />

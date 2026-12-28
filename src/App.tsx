@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { LocaleProvider, useLocale } from './context/LocaleContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { portfolioContent, type ProjectCaseStudy } from './data/portfolio';
@@ -50,13 +50,17 @@ function PortfolioShell() {
 
         <main id="main-content" className="space-y-24 pt-14 lg:w-[56%] lg:py-24">
           <section id="about" className="scroll-mt-24 space-y-4">
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-slate-900 lg:sr-only dark:text-zinc-100">
+            <h2
+              style={{ '--stagger-delay': '120ms' } as CSSProperties}
+              className="animate-fade-up font-mono text-xs font-semibold uppercase tracking-widest text-slate-900 lg:sr-only dark:text-zinc-100"
+            >
               {sections.aboutTitle}
             </h2>
-            {about.map((paragraph) => (
+            {about.map((paragraph, idx) => (
               <p
-                key={paragraph}
-                className="text-[15px] leading-relaxed text-slate-600 dark:text-zinc-400"
+                key={idx}
+                style={{ '--stagger-delay': `${160 + idx * 60}ms` } as CSSProperties}
+                className="animate-fade-up text-[15px] leading-relaxed text-slate-600 dark:text-zinc-400"
               >
                 {paragraph}
               </p>

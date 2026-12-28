@@ -1,8 +1,12 @@
+import type { CSSProperties } from 'react';
 import { useLocale } from '../context/LocaleContext';
 import { useTheme } from '../context/ThemeContext';
 import { portfolioContent } from '../data/portfolio';
 
 export type SectionId = 'about' | 'experience' | 'projects' | 'skills';
+
+const stagger = (ms: number): CSSProperties =>
+  ({ '--stagger-delay': `${ms}ms` }) as CSSProperties;
 
 interface SidebarProps {
   activeSection: SectionId;
@@ -23,29 +27,45 @@ export function Sidebar({ activeSection }: SidebarProps) {
   return (
     <header id="sidebar" className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[40%] lg:flex-col lg:justify-between lg:py-24">
       <div>
-        <p className="font-mono text-xs font-medium uppercase tracking-widest text-sky-700 dark:text-sky-400">
+        <p
+          style={stagger(40)}
+          className="animate-fade-up font-mono text-xs font-medium uppercase tracking-widest text-sky-700 dark:text-sky-400"
+        >
           {hero.location}
         </p>
 
-        <h1 className="mt-3 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-zinc-100">
+        <h1
+          style={stagger(100)}
+          className="animate-fade-up mt-3 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-zinc-100"
+        >
           <a href="#about">{hero.name}</a>
         </h1>
 
-        <h2 className="mt-3 text-lg font-medium tracking-tight text-slate-800 sm:text-xl dark:text-zinc-200">
+        <h2
+          style={stagger(160)}
+          className="animate-fade-up mt-3 text-lg font-medium tracking-tight text-slate-800 sm:text-xl dark:text-zinc-200"
+        >
           {hero.headline}
         </h2>
 
-        <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
+        <p
+          style={stagger(220)}
+          className="animate-fade-up mt-4 max-w-xs text-sm leading-relaxed text-slate-600 dark:text-zinc-400"
+        >
           {hero.tagline}
         </p>
 
         {/* Vertical Section Nav (Desktop) */}
         <nav id="sidebar-nav" aria-label="In-page navigation" className="hidden lg:block">
           <ul className="mt-14 w-max space-y-2">
-            {navItems.map((item) => {
+            {navItems.map((item, idx) => {
               const isActive = activeSection === item.id;
               return (
-                <li key={item.id}>
+                <li
+                  key={item.id}
+                  style={stagger(280 + idx * 50)}
+                  className="animate-fade-up"
+                >
                   <a
                     href={`#${item.id}`}
                     className="group flex items-center py-2"
@@ -75,7 +95,10 @@ export function Sidebar({ activeSection }: SidebarProps) {
       </div>
 
       {/* Bottom Socials & Controls */}
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 lg:mt-0">
+      <div
+        style={stagger(480)}
+        className="animate-fade-up mt-8 flex flex-wrap items-center justify-between gap-4 lg:mt-0"
+      >
         <ul id="sidebar-socials" aria-label="Social links" className="flex items-center gap-5 text-slate-600 dark:text-zinc-400">
           <li>
             <a

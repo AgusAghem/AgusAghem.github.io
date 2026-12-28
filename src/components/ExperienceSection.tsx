@@ -1,5 +1,9 @@
+import type { CSSProperties } from 'react';
 import { useLocale } from '../context/LocaleContext';
 import { portfolioContent } from '../data/portfolio';
+
+const stagger = (ms: number): CSSProperties =>
+  ({ '--stagger-delay': `${ms}ms` }) as CSSProperties;
 
 export function ExperienceSection() {
   const { locale } = useLocale();
@@ -8,15 +12,19 @@ export function ExperienceSection() {
   return (
     <section id="experience" className="scroll-mt-24 space-y-10">
       <div>
-        <h2 className="mb-6 font-mono text-xs font-semibold uppercase tracking-widest text-slate-900 lg:sr-only dark:text-zinc-100">
+        <h2
+          style={stagger(280)}
+          className="animate-fade-up mb-6 font-mono text-xs font-semibold uppercase tracking-widest text-slate-900 lg:sr-only dark:text-zinc-100"
+        >
           {sections.experienceTitle}
         </h2>
 
         <div className="space-y-6">
-          {experience.map((job) => (
+          {experience.map((job, idx) => (
             <div
               key={`${job.company}-${job.period}`}
-              className="grid gap-3 rounded-xl border border-transparent p-4 transition hover:border-slate-200 hover:bg-white/80 sm:grid-cols-8 sm:gap-6 dark:hover:border-zinc-800/80 dark:hover:bg-zinc-900/50"
+              style={stagger(300 + idx * 70)}
+              className="animate-fade-up grid gap-3 rounded-xl border border-transparent p-4 transition hover:border-slate-200 hover:bg-white/80 sm:grid-cols-8 sm:gap-6 dark:hover:border-zinc-800/80 dark:hover:bg-zinc-900/50"
             >
               <div className="font-mono text-xs font-medium uppercase tracking-wide text-slate-500 sm:col-span-2 sm:pt-1 dark:text-zinc-400">
                 {job.period}
@@ -57,18 +65,22 @@ export function ExperienceSection() {
 
       {/* Education */}
       <div id="education" className="scroll-mt-24">
-        <h3 className="mb-4 px-4 font-mono text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-zinc-400">
+        <h3
+          style={stagger(460)}
+          className="animate-fade-up mb-4 px-4 font-mono text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-zinc-400"
+        >
           {sections.educationTitle}
         </h3>
 
         <div className="space-y-4">
-          {education.map((edu) => (
+          {education.map((edu, idx) => (
             <a
-              key={edu.degree}
+              key={edu.period}
               href={edu.url}
               target="_blank"
               rel="noreferrer"
-              className="group grid gap-2 rounded-xl border border-transparent p-4 transition hover:border-slate-200 hover:bg-white/80 hover:shadow-sm sm:grid-cols-8 sm:gap-6 dark:hover:border-zinc-800/80 dark:hover:bg-zinc-900/50"
+              style={stagger(500 + idx * 60)}
+              className="animate-fade-up group grid gap-2 rounded-xl border border-transparent p-4 transition hover:border-slate-200 hover:bg-white/80 hover:shadow-sm sm:grid-cols-8 sm:gap-6 dark:hover:border-zinc-800/80 dark:hover:bg-zinc-900/50"
             >
               <div className="font-mono text-xs font-medium uppercase tracking-wide text-slate-500 sm:col-span-2 sm:pt-0.5 dark:text-zinc-400">
                 {edu.period}
