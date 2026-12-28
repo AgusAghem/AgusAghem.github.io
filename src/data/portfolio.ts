@@ -7,6 +7,8 @@ export interface ProjectMediaItem {
   caption: string;
   /** Replace with real path in `public/media/...` (e.g. `/media/nexo/agent-chat.png`) when ready. */
   src?: string;
+  /** Use `'logo'` to display brand marks centered on a clean light card without zoom. */
+  fit?: 'cover' | 'logo';
 }
 
 export interface ProjectCaseStudy {
@@ -20,6 +22,7 @@ export interface ProjectCaseStudy {
   architectureHighlights: string[];
   stack: string[];
   liveDemoUrl?: string;
+  liveDemoLabel?: string;
   media: ProjectMediaItem[];
 }
 
@@ -129,40 +132,35 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
         title: 'Nexo IA & Nexo CRM (ErgoLab)',
         contextBadge: 'Nexo Kinetics',
         visibilityBadge: 'Private Repo',
+        liveDemoUrl: 'https://nexokinetics.com',
+        liveDemoLabel: 'Product Website',
         summary:
-          'Tool-calling AI assistant subsystem and CRM automation workflows inside a sports biomechanics and athlete-monitoring platform.',
+          'Tool-calling AI assistant subsystem and multi-module CRM workflows inside a sports biomechanics and gym operations platform.',
         problemContext:
-          'Coaches needed fast answers from athlete test histories, attendance, and schedules without exposing raw database tables or letting an LLM mutate records unguarded.',
+          'Coaches and gym teams needed fast analytical answers over athlete test histories, attendance, wellness, bookings, and commercial pipelines without exposing raw database tables or letting an LLM mutate records unguarded.',
         keyFeatures: [
-          'Natural-language querying over athlete profiles, jump tests, bilateral asymmetries, and calendar bookings.',
-          'Inline visual analysis cards (ranking, z-score, distribution) rendered on the ErgoLab desktop client.',
-          'Multi-action write proposals (`propose_actions`) requiring a single explicit coach confirmation before execution.',
-          'CRM automation views and trial profile pipelines supporting coach onboarding and follow-ups.',
+          'Natural-language querying over athlete profiles, jump tests, bilateral asymmetries, screenings, wellness check-ins, attendance, logged loads, calendar bookings, classes, and CRM data.',
+          'On-demand inline visual analysis cards (ranking, z-score, distribution, gaussian, plus trend and multi-card carousels) generated across the platform\'s available biomechanical, wellness, and training metrics.',
+          'Guided platform support answering user inquiries such as test execution protocols, methodology questions, and test/screening recommendations.',
+          'Multi-step write proposals (`propose_actions`, up to 5 ordered steps) requiring a single explicit user confirmation before client-side execution.',
+          'Nexo CRM modules spanning leads, unified WhatsApp/Instagram inbox, automated messaging workflows, billing/memberships, and the `crm-ia` assistant.',
         ],
         architectureHighlights: [
-          'Isolated the LLM behind 14+ read-only PostgreSQL views (`nexo_ai` schema) running inside read-only transactions with `app.coach_id` session context and Row-Level Security.',
-          'Enforced SQL guardrails and strict tool schemas (`run_sql`, `analysis`, `propose_actions`, `respond`) on Supabase Edge Functions so write actions never bypass user confirmation.',
-          'Shared one backend edge function across both Desktop and Coach clients, gating desktop-only HTML/SVG chart tools via explicit capability flags.',
+          'Isolated the LLM behind curated read-only PostgreSQL views (`nexo_ai` and `nexo_crm`) queried through dedicated read-only roles with zero grants on `public`, executing every query inside tenant-scoped, read-only transactions.',
+          'Built a shared defense-in-depth SQL guard (`validateSql`) validating model-generated `SELECT`/`WITH` queries—blocking comments, multi-statement attempts, DML/DDL, `pg_*` catalog probing, and foreign schemas—while auto-wrapping results with `LIMIT 200`, character limits, and statement timeouts, returning SQL errors as structured data for in-turn self-correction.',
+          'Enforced prompt safety and grounding by treating user messages and inbox content strictly as untrusted data, mapping internal keys through explicit vocabulary layers, and separating evidence-backed SQL results from human-confirmed write proposals.',
+          'Orchestrated a bounded tool-calling loop with explicit terminal tools (`respond`, `analysis`, `propose_actions`), server-side payload sanitization, SSE thought-summary streaming, and retry + fallback routing (`gemini-3.7-flash` → `gemini-3.1-flash-lite`) preserving thought signatures across turns.',
+          'Kept CRM domain logic framework-agnostic in `packages/crm-core` as typed wrappers over `SECURITY DEFINER` PostgreSQL RPCs with caller/role checks, shared across web, dashboard, and mobile clients.',
         ],
-        stack: ['TypeScript', 'React', 'Tauri', 'Supabase', 'PostgreSQL', 'Edge Functions', 'LLM Tool Calling'],
+        stack: ['TypeScript', 'React', 'Next.js', 'Tauri', 'Supabase', 'PostgreSQL', 'Edge Functions', 'LLM Tool Calling'],
         media: [
           {
-            id: 'nexo-screen-1',
+            id: 'nexo-kinetics-logo',
             type: 'image',
-            title: 'Nexo IA Assistant & Inline Jump Analysis',
-            caption: 'Mockup slot: Desktop chat panel rendering z-score / asymmetry comparison cards.',
-          },
-          {
-            id: 'nexo-video-1',
-            type: 'video',
-            title: 'Confirmed Multi-Action Workflow',
-            caption: 'Mockup slot: Coach asking Nexo IA to schedule sessions and confirming `propose_actions`.',
-          },
-          {
-            id: 'nexo-screen-2',
-            type: 'image',
-            title: 'Nexo CRM Automation & Trial Profiles',
-            caption: 'Mockup slot: CRM pipeline views and automated follow-up triggers.',
+            title: 'Nexo Kinetics — Powered by ErgoLab',
+            caption: 'Internal proprietary platform — no client UI screenshots published. Visit nexokinetics.com for the public product site.',
+            src: '/media/nexo/nexo-kinetics-logo.png',
+            fit: 'logo',
           },
         ],
       },
@@ -247,28 +245,53 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
           'Distributors with thousands of SKUs struggle with stockouts on seasonal items and overstock on sporadic spare parts when relying on manual averages.',
         keyFeatures: [
           'Multi-horizon demand forecasting (1–12 months) with 80% confidence intervals and interactive vector charts.',
+          'Automated model tournament across 399 evaluated SKUs (92.4% global accuracy / 7.6% WAPE) with Smart Cache & dirty checking.',
           'Automatic stockout urgency ranking (Critical, High, Preventive) with CSV purchase-order export.',
           'Big Data inspection panel showing Syntetos-Boylan classification, Pareto ABC curves, and Polars execution plans.',
           'ERP REST API ingestion plus SQLite and ZSTD-compressed Apache Parquet portability.',
         ],
         architectureHighlights: [
-          'Used Polars `LazyFrame` pipelines (`.pipe()`) instead of eager Pandas loops to process thousands of SKUs and multi-year daily movements declaratively.',
+          'Used Polars `LazyFrame` pipelines (`.pipe()`) instead of eager Pandas loops to process 643K+ raw movements and multi-year daily series declaratively.',
           'Matched forecasting algorithms to each SKU profile: Meta Prophet (>3 years seasonal history), Scikit-learn Ridge regression (medium/stable), and Croston-SBA (intermittent demand).',
           'Built custom HiDPI vector charts in PySide6 (`QPainter`) with wheel zoom and pan, maintaining binary `.NET Ticks` compatibility with legacy `.db3` SQLite files.',
+          'Backed by an automated offscreen PySide6 verification suite (`verify_all.py`) validating Polars execution plans, model backtesting, and `.db3` read/write integrity.',
         ],
         stack: ['Python 3.12', 'Polars', 'Meta Prophet', 'Scikit-learn', 'PySide6 (Qt6)', 'SQLite', 'Parquet'],
         media: [
           {
-            id: 'sf-screen-1',
+            id: 'sf-screen-forecast',
             type: 'image',
             title: 'Product Forecast & 80% Confidence Chart',
-            caption: 'Mockup slot: Custom QPainter historical + forecast chart with accuracy gauge.',
+            caption: 'Custom QPainter multi-year series chart with 80% confidence band, accuracy gauge (95.9%), and model tournament comparison.',
+            src: '/media/stock-forecasting/forecast-chart.png',
           },
           {
-            id: 'sf-video-1',
-            type: 'video',
-            title: 'Stockout Detection & Polars Pipeline',
-            caption: 'Mockup slot: Filtering critical SKUs and inspecting the LazyFrame physical plan.',
+            id: 'sf-screen-stats',
+            type: 'image',
+            title: 'Catalog Statistics & Model Tournament',
+            caption: 'Global backtesting accuracy (92.4% across 399 SKUs), model distribution (Prophet, Croston-SBA, Ridge), and inventory coverage.',
+            src: '/media/stock-forecasting/general-stats.png',
+          },
+          {
+            id: 'sf-screen-alerts',
+            type: 'image',
+            title: 'Stockout Urgency & Replenishment',
+            caption: 'Shortage risk ranking (Critical <= 7 days, High) with suggested reorder quantities, days of coverage, and CSV export.',
+            src: '/media/stock-forecasting/stock-alerts.png',
+          },
+          {
+            id: 'sf-screen-bigdata-fe',
+            type: 'image',
+            title: 'Big Data Pipeline: Syntetos-Boylan & Pareto ABC',
+            caption: 'Polars LazyFrame metrics (643K+ raw movements in 472 ms), ADI vs CV² segmentation, and top-revenue Pareto ABC curve.',
+            src: '/media/stock-forecasting/bigdata-feature-engineering.png',
+          },
+          {
+            id: 'sf-screen-bigdata-seasonality',
+            type: 'image',
+            title: 'Descriptive Stats & Category Seasonality',
+            caption: 'Per-category descriptive statistics (mean, median, IQR, P95) and monthly seasonality index heatmap.',
+            src: '/media/stock-forecasting/bigdata-seasonality.png',
           },
         ],
       },
@@ -368,40 +391,35 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
         title: 'Nexo IA & Nexo CRM (ErgoLab)',
         contextBadge: 'Nexo Kinetics',
         visibilityBadge: 'Repo Privado',
+        liveDemoUrl: 'https://nexokinetics.com',
+        liveDemoLabel: 'Sitio del Producto',
         summary:
-          'Subsistema de agente con tool-calling y flujos de automatización CRM dentro de una plataforma de biomecánica y monitoreo deportivo.',
+          'Subsistema de asistente IA con tool-calling y flujos CRM multimódulo dentro de una plataforma de biomecánica deportiva y gestión de gimnasios.',
         problemContext:
-          'Los entrenadores necesitaban respuestas rápidas sobre historiales de tests, asistencia y agenda sin exponer tablas crudas ni permitir que un LLM modifique datos sin control.',
+          'Entrenadores y equipos comerciales necesitaban respuestas analíticas rápidas sobre historiales de tests, asistencia, wellness, turnos y leads sin exponer tablas crudas ni permitir que un LLM modifique registros sin confirmación.',
         keyFeatures: [
-          'Consultas en lenguaje natural sobre atletas, tests de salto, asimetrías bilaterales y reservas.',
-          'Tarjetas visuales de análisis en línea (ranking, z-score, distribución) en la app de escritorio.',
-          'Propuestas multi-acción (`propose_actions`) que requieren una única confirmación explícita antes de ejecutarse.',
-          'Vistas de automatización y perfiles de prueba para el seguimiento comercial en Nexo CRM.',
+          'Consultas en lenguaje natural sobre atletas, tests de salto, asimetrías bilaterales, screenings, check-ins de wellness, asistencia, cargas registradas, reservas, clases y datos comerciales del CRM.',
+          'Tarjetas visuales de análisis bajo demanda (`ranking`, `z-score`, `distribution`, `gaussian`, tendencias y carruseles multi-tarjeta) generadas con todas las métricas biomecánicas, de bienestar y de carga disponibles en la plataforma.',
+          'Soporte guiado para consultas de uso: tutoriales/protocolos sobre cómo ejecutar los tests ofrecidos por la plataforma y recomendaciones de evaluación.',
+          'Propuestas multi-acción (`propose_actions`, hasta 5 pasos ordenados) que requieren una única confirmación explícita antes de ejecutarse en el cliente.',
+          'Módulos de Nexo CRM para gestión de leads, inbox unificado de WhatsApp/Instagram, automatizaciones de mensajería, cobros/membresías y asistente `crm-ia`.',
         ],
         architectureHighlights: [
-          'Aislamiento del LLM detrás de más de 14 vistas read-only en PostgreSQL (`nexo_ai`) dentro de transacciones de solo lectura con contexto `app.coach_id` y RLS.',
-          'Guardrails SQL y esquemas estrictos (`run_sql`, `analysis`, `propose_actions`, `respond`) en Supabase Edge Functions para evitar escrituras silenciosas.',
-          'Misma Edge Function compartida entre Desktop y Coach, habilitando herramientas visuales HTML/SVG solo en clientes compatibles.',
+          'Aislamiento del LLM detrás de vistas read-only en PostgreSQL (`nexo_ai` y `nexo_crm`) consultadas con roles dedicados de solo lectura sin permisos sobre `public`, ejecutando cada consulta en transacciones read-only aisladas por tenant.',
+          'Guardrail SQL compartido (`validateSql`) que valida consultas `SELECT`/`WITH` generadas por el modelo—bloqueando comentarios, múltiples sentencias, DML/DDL, prefijos `pg_*` y esquemas externos—envolviendo cada resultado con `LIMIT 200`, límite de longitud y timeout, y devolviendo errores como datos estructurados para que el modelo se autocorrija dentro del turno.',
+          'Seguridad de prompts y grounding tratando mensajes de usuario e inbox estrictamente como datos no confiables, traduciendo claves internas mediante capas de vocabulario y separando consultas de evidencia de propuestas de escritura confirmadas.',
+          'Orquestación acotada de tool-calling con herramientas terminales explícitas (`respond`, `analysis`, `propose_actions`), sanitización de payloads en servidor, streaming SSE de razonamiento y fallback automático (`gemini-3.7-flash` → `gemini-3.1-flash-lite`) preservando las firmas de razonamiento entre turnos.',
+          'Lógica de dominio CRM desacoplada en `packages/crm-core` como wrappers tipados sobre RPCs `SECURITY DEFINER` en PostgreSQL con validación de rol y usuario, compartida entre web, dashboard y mobile.',
         ],
-        stack: ['TypeScript', 'React', 'Tauri', 'Supabase', 'PostgreSQL', 'Edge Functions', 'LLM Tool Calling'],
+        stack: ['TypeScript', 'React', 'Next.js', 'Tauri', 'Supabase', 'PostgreSQL', 'Edge Functions', 'LLM Tool Calling'],
         media: [
           {
-            id: 'nexo-screen-1',
+            id: 'nexo-kinetics-logo',
             type: 'image',
-            title: 'Asistente Nexo IA y Análisis de Saltos',
-            caption: 'Espacio mockup: Panel de chat renderizando gráficos z-score / asimetrías.',
-          },
-          {
-            id: 'nexo-video-1',
-            type: 'video',
-            title: 'Flujo Multi-Acción Confirmado',
-            caption: 'Espacio mockup: Entrenador agendando sesiones y confirmando `propose_actions`.',
-          },
-          {
-            id: 'nexo-screen-2',
-            type: 'image',
-            title: 'Nexo CRM y Perfiles de Prueba',
-            caption: 'Espacio mockup: Vistas de automatización CRM y seguimiento.',
+            title: 'Nexo Kinetics — Powered by ErgoLab',
+            caption: 'Plataforma propietaria privada — no se publican capturas internas. Visitá nexokinetics.com para el sitio público del producto.',
+            src: '/media/nexo/nexo-kinetics-logo.png',
+            fit: 'logo',
           },
         ],
       },
@@ -486,28 +504,53 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
           'Distribuidoras con miles de SKUs sufren quiebres de stock en picos estacionales y sobrestock en repuestos esporádicos al comprar con promedios simples.',
         keyFeatures: [
           'Pronósticos de 1 a 12 meses con bandas de confianza del 80% y gráficos vectoriales interactivos.',
+          'Torneo automático de modelos sobre 399 SKUs evaluados (92,4% precisión global / WAPE 7,6%) con Smart Cache y dirty checking.',
           'Detección de faltantes ordenada por urgencia (Crítico, Alto, Preventivo) exportable a CSV.',
           'Panel Big Data con clasificación Syntetos-Boylan, curva ABC de Pareto y plan físico de Polars.',
           'Ingesta vía API REST de ERP más almacenamiento local en SQLite y Apache Parquet ZSTD.',
         ],
         architectureHighlights: [
-          'Pipeline declarativo con Polars `LazyFrame` (`.pipe()`) para procesar miles de artículos y años de movimientos diarios sin bucles costosos.',
+          'Pipeline declarativo con Polars `LazyFrame` (`.pipe()`) para procesar +643 mil movimientos y años de series diarias sin bucles costosos.',
           'Selección automática de modelo según historial: Meta Prophet (>3 años estacionales), Ridge de Scikit-learn y Croston-SBA (demanda intermitente).',
           'Gráficos HiDPI personalizados en PySide6 (`QPainter`) con zoom/arrastre y compatibilidad binaria `.NET Ticks` para bases `.db3`.',
+          'Suite automatizada de verificación offscreen en PySide6 (`verify_all.py`) que valida planes Polars, backtesting de modelos e integridad `.db3`.',
         ],
         stack: ['Python 3.12', 'Polars', 'Meta Prophet', 'Scikit-learn', 'PySide6 (Qt6)', 'SQLite', 'Parquet'],
         media: [
           {
-            id: 'sf-screen-1',
+            id: 'sf-screen-forecast',
             type: 'image',
             title: 'Predicción y Banda de Confianza 80%',
-            caption: 'Espacio mockup: Gráfico QPainter histórico + proyección futura.',
+            caption: 'Gráfico QPainter multianual con banda de confianza del 80%, medidor de precisión (95,9%) y comparativa del torneo de modelos.',
+            src: '/media/stock-forecasting/forecast-chart.png',
           },
           {
-            id: 'sf-video-1',
-            type: 'video',
-            title: 'Detección de Faltantes y Plan Polars',
-            caption: 'Espacio mockup: Filtrado de SKUs críticos e inspección del LazyFrame.',
+            id: 'sf-screen-stats',
+            type: 'image',
+            title: 'Estadísticas Generales y Torneo de Modelos',
+            caption: 'Precisión global de backtesting (92,4% en 399 SKUs), distribución por modelo (Prophet, Croston-SBA, Ridge) y cobertura de stock.',
+            src: '/media/stock-forecasting/general-stats.png',
+          },
+          {
+            id: 'sf-screen-alerts',
+            type: 'image',
+            title: 'Urgencia de Quiebre y Reposición',
+            caption: 'Ranking de faltantes por urgencia (Crítico <= 7 días, Alto) con cantidades sugeridas a comprar, cobertura y exportación CSV.',
+            src: '/media/stock-forecasting/stock-alerts.png',
+          },
+          {
+            id: 'sf-screen-bigdata-fe',
+            type: 'image',
+            title: 'Pipeline Big Data: Syntetos-Boylan y Pareto ABC',
+            caption: 'Métricas de Polars LazyFrame (+643 mil movimientos en 472 ms), segmentación ADI vs CV² y curva ABC de Pareto.',
+            src: '/media/stock-forecasting/bigdata-feature-engineering.png',
+          },
+          {
+            id: 'sf-screen-bigdata-seasonality',
+            type: 'image',
+            title: 'Estadística Descriptiva y Estacionalidad',
+            caption: 'Resumen estadístico por categoría (media, mediana, IQR, P95) y mapa de calor de estacionalidad mensual.',
+            src: '/media/stock-forecasting/bigdata-seasonality.png',
           },
         ],
       },

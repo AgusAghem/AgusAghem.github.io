@@ -17,6 +17,18 @@ function MediaPreview({
   onZoom?: () => void;
 }) {
   if (item.src && item.type === 'image') {
+    if (item.fit === 'logo') {
+      return (
+        <div className="flex w-full items-center justify-center rounded-xl border border-slate-200 bg-white px-8 py-14 sm:px-14 sm:py-20 dark:border-zinc-700">
+          <img
+            src={item.src}
+            alt={item.title}
+            className="block h-auto max-h-36 w-auto max-w-full object-contain sm:max-h-44"
+          />
+        </div>
+      );
+    }
+
     return (
       <button
         type="button"
@@ -179,7 +191,7 @@ export function ProjectOverlay({ project, onClose }: ProjectOverlayProps) {
                 rel="noreferrer"
                 className="rounded-lg bg-sky-600 px-3.5 py-1.5 font-mono text-xs font-semibold text-white transition hover:bg-sky-500 dark:bg-sky-500 dark:text-zinc-950 dark:hover:bg-sky-400"
               >
-                {sections.liveDemoLabel} ↗
+                {project.liveDemoLabel ?? sections.liveDemoLabel} ↗
               </a>
             )}
             <button
@@ -233,7 +245,7 @@ export function ProjectOverlay({ project, onClose }: ProjectOverlayProps) {
                 item={currentMedia}
                 mockupNotice={sections.mediaMockupNotice}
                 onZoom={() => {
-                  if (currentMedia.type === 'image' && currentMedia.src) {
+                  if (currentMedia.type === 'image' && currentMedia.src && currentMedia.fit !== 'logo') {
                     setIsZoomed(true);
                   }
                 }}
