@@ -1,11 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLocale } from '../context/LocaleContext';
 import { portfolioContent, type ProjectCaseStudy, type ProjectMediaItem } from '../data/portfolio';
+import { Skeleton } from './Skeleton';
 
 interface ProjectOverlayProps {
   project: ProjectCaseStudy | null;
   onClose: () => void;
 }
+
+const stagger = (ms: number): CSSProperties =>
+  ({ '--stagger-delay': `${ms}ms` }) as CSSProperties;
 
 function MediaPreview({
   item,
@@ -16,14 +20,37 @@ function MediaPreview({
   mockupNotice: string;
   onZoom?: () => void;
 }) {
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+  const [errorSrc, setErrorSrc] = useState<string | null>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  const isReady = Boolean(item.src && (loadedSrc === item.src || errorSrc === item.src));
+  const hasError = Boolean(item.src && errorSrc === item.src);
+
+  useEffect(() => {
+    if (!item.src || item.type !== 'image') return;
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setLoadedSrc(item.src);
+    }
+  }, [item.src, item.type]);
+
   if (item.src && item.type === 'image') {
     if (item.fit === 'logo') {
       return (
-        <div className="flex w-full items-center justify-center rounded-xl border border-slate-200 bg-white px-8 py-14 sm:px-14 sm:py-20 dark:border-zinc-700">
+        <div className="relative flex w-full items-center justify-center rounded-xl border border-slate-200 bg-white px-8 py-14 sm:px-14 sm:py-20 dark:border-zinc-700">
+          {!isReady && (
+            <Skeleton className="absolute inset-8 sm:inset-12" />
+          )}
           <img
+            ref={imgRef}
             src={item.src}
             alt={item.title}
-            className="block h-auto max-h-36 w-auto max-w-full object-contain sm:max-h-44"
+            onLoad={() => setLoadedSrc(item.src ?? null)}
+            onError={() => setErrorSrc(item.src ?? null)}
+            className={`block h-auto max-h-36 w-auto max-w-full object-contain transition-opacity duration-300 sm:max-h-44 ${
+              isReady && !hasError ? 'opacity-100' : 'opacity-0'
+            }`}
           />
         </div>
       );
@@ -34,12 +61,22 @@ function MediaPreview({
         type="button"
         onClick={onZoom}
         aria-label={`Zoom ${item.title}`}
-        className="group block w-full cursor-zoom-in overflow-hidden rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+        className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
+          !isReady ? 'aspect-video bg-slate-100 dark:bg-zinc-900' : ''
+        }`}
       >
+        {!isReady && (
+          <Skeleton className="absolute inset-0 rounded-xl" />
+        )}
         <img
+          ref={imgRef}
           src={item.src}
           alt={item.title}
-          className="block h-auto w-full transition-transform duration-200 group-hover:scale-[1.01]"
+          onLoad={() => setLoadedSrc(item.src ?? null)}
+          onError={() => setErrorSrc(item.src ?? null)}
+          className={`block h-auto w-full transition-all duration-300 group-hover:scale-[1.01] ${
+            isReady && !hasError ? 'opacity-100' : 'opacity-0'
+          }`}
         />
       </button>
     );
@@ -47,12 +84,21 @@ function MediaPreview({
 
   if (item.src && item.type === 'video') {
     return (
-      <video
-        src={item.src}
-        controls
-        playsInline
-        className="h-full w-full rounded-lg bg-black object-contain"
-      />
+      <div className="relative h-full w-full overflow-hidden rounded-lg bg-black">
+        {!isReady && (
+          <Skeleton className="absolute inset-0 rounded-lg" />
+        )}
+        <video
+          src={item.src}
+          controls
+          playsInline
+          onLoadedData={() => setLoadedSrc(item.src ?? null)}
+          onError={() => setErrorSrc(item.src ?? null)}
+          className={`h-full w-full rounded-lg bg-black object-contain transition-opacity duration-300 ${
+            isReady && !hasError ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+      </div>
     );
   }
 
@@ -206,7 +252,7 @@ export function ProjectOverlay({ project, onClose }: ProjectOverlayProps) {
         </div>
 
         {/* Title & Summary */}
-        <div className="mt-8 space-y-4">
+        <div style={stagger(80)} className="animate-fade-up mt-8 space-y-4">
           <h2
             id="case-study-title"
             className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white"
@@ -230,7 +276,7 @@ export function ProjectOverlay({ project, onClose }: ProjectOverlayProps) {
 
         {/* Media Showcase */}
         {currentMedia && (
-          <section id="project-overlay-media" className="mt-10">
+          <section id="project-overlay-media" style={stagger(160)} className="animate-fade-up mt-10">
             <h3 className="mb-3 font-mono text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-zinc-400">
               {sections.mediaLabel}
             </h3>
@@ -275,7 +321,7 @@ export function ProjectOverlay({ project, onClose }: ProjectOverlayProps) {
         )}
 
         {/* Problem, Key Features & Architecture */}
-        <div className="mt-12 grid gap-10 lg:grid-cols-2">
+        <div style={stagger(240)} className="animate-fade-up mt-12 grid gap-10 lg:grid-cols-2">
           <div className="space-y-8">
             <section>
               <h3 className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-widest text-sky-700 dark:text-sky-400">

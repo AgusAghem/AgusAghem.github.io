@@ -1,5 +1,9 @@
+import type { CSSProperties } from 'react';
 import { useLocale } from '../context/LocaleContext';
 import { portfolioContent } from '../data/portfolio';
+
+const stagger = (ms: number): CSSProperties =>
+  ({ '--stagger-delay': `${ms}ms` }) as CSSProperties;
 
 export function SkillsSection() {
   const { locale } = useLocale();
@@ -7,15 +11,19 @@ export function SkillsSection() {
 
   return (
     <section id="skills" className="scroll-mt-24">
-      <h2 className="mb-6 font-mono text-xs font-semibold uppercase tracking-widest text-slate-900 lg:sr-only dark:text-zinc-100">
+      <h2
+        style={stagger(700)}
+        className="animate-fade-up mb-6 font-mono text-xs font-semibold uppercase tracking-widest text-slate-900 lg:sr-only dark:text-zinc-100"
+      >
         {sections.skillsTitle}
       </h2>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        {skills.map((group) => (
+        {skills.map((group, idx) => (
           <div
-            key={group.category}
-            className="rounded-xl border border-slate-200/80 bg-white/70 p-5 dark:border-zinc-800/80 dark:bg-zinc-900/40"
+            key={idx}
+            style={stagger(720 + idx * 50)}
+            className="animate-fade-up rounded-xl border border-slate-200/80 bg-white/70 p-5 dark:border-zinc-800/80 dark:bg-zinc-900/40"
           >
             <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400">
               {group.category}
